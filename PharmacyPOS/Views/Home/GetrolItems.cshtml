@@ -1,0 +1,62 @@
+﻿@model IList<PharmacyPOS.InvtItemDetailsVw>
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+
+</style>
+
+<table class="table table-hover">
+    <tr>
+        <th>
+            @Html.DisplayName("Item Category")
+        </th>
+        <th>
+            @Html.DisplayName("Item")
+        </th>
+        <th>
+            @Html.DisplayName("ROL Status")
+        </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(model=>item.category)
+        </td>
+        <td>
+            @Html.DisplayFor(model => item.item_name)
+        </td>
+        <td>
+            @if(item.rol >= item.new_balance)
+            {
+              <span class="label label-danger">Re Order Leval Reached</span>
+
+            }
+            else{
+                <span class="label label-warning">Re Order Point Reached</span>
+            }
+        </td>
+
+
+    </tr>
+}
+  
+</table>

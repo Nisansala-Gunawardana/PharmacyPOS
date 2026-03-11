@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1f9e53695f1845e4bcb6046ab235dbc9" Name="Diagram1" ZoomLevel="70">
+        <EntityTypeShape EntityType="posstoredbModel.Application" Width="1.5" PointX="10.75" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.EmptyItemStoreDetail" Width="1.5" PointX="15.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.EmptyItemTransaction" Width="1.5" PointX="3" PointY="38.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.invt_Item" Width="1.5" PointX="5.25" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.ItemProperty" Width="1.5" PointX="15" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.ItemStoreDetail" Width="1.5" PointX="7.5" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.ItemTransaction" Width="1.5" PointX="10.5" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.Login_master" Width="1.5" PointX="15.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.logtable" Width="1.5" PointX="17.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.Menu" Width="1.5" PointX="10.75" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.PriceList_ItemDtls" Width="1.5" PointX="7.5" PointY="25.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.Property" Width="1.5" PointX="12.75" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.Role" Width="1.5" PointX="10.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.RolesMenuItem" Width="1.5" PointX="13" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tbBrand" Width="1.5" PointX="17.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tbCustomer" Width="1.5" PointX="3" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tbItemCategory" Width="1.5" PointX="3" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblCreditNote" Width="1.5" PointX="4.75" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblEmptyItemDetail" Width="1.5" PointX="17.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblEmptySaleDetail" Width="1.5" PointX="17.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblExpIncDetail" Width="1.5" PointX="17.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblPaymentDetail" Width="1.5" PointX="8.25" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblPricelist_MainDtls" Width="1.5" PointX="17.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblProductGroup" Width="1.5" PointX="8" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblQuotationDetail" Width="1.5" PointX="8.25" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblQuotationItemDetail" Width="1.5" PointX="7.5" PointY="29" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblregister" Width="1.5" PointX="12.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblReturnItemDetail" Width="1.5" PointX="7.5" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblSalesRep" Width="1.5" PointX="0.75" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblService" Width="1.5" PointX="10.25" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblServiceSaleDetail" Width="1.5" PointX="5.25" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblsize" Width="1.5" PointX="3" PointY="30.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblStore" Width="1.5" PointX="3" PointY="19.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblSupplierPayment" Width="1.5" PointX="14.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblType" Width="1.5" PointX="3" PointY="24" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tblUnit" Width="1.5" PointX="0.75" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tbUser" Width="1.5" PointX="19.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.tbUserType" Width="1.5" PointX="19.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.Userapplication" Width="1.5" PointX="13" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.UserRole" Width="1.5" PointX="19.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.CustomerPaymentVw" Width="1.5" PointX="19.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.InvoicePaymentVw" Width="1.5" PointX="18.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.invtitempricestoredtlsvw" Width="1.5" PointX="21.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.InvtItem" Width="1.5" PointX="21.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.ItemPricelistVw" Width="1.5" PointX="22.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.productdetail" Width="1.5" PointX="23.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.QuotationItemVw" Width="1.5" PointX="12.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.RepCustomerSaleDtlsVw" Width="1.5" PointX="14.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.SaleServicesView" Width="1.5" PointX="24.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="posstoredbModel.userpermission" Width="1.5" PointX="25.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="posstoredbModel.FK_userapplication_Application" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_invt_Item_tbItemCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_invt_Item_tblsize" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_invt_Item_tblStore" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_invt_Item_tblTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_invt_Item_tblUnit" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_ItemStoreDetails_ItemStoreDetails" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_ItemTransaction_invt_Item" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_PriceList_ItemDtls_invt_Item" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblQuotationItemDetails_invt_Item" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblReturnItemDetails_invt_Item" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_ItemProperty_Property" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_ItemTransaction_tblStore" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_RolesMenuItems_Menu" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_RolesMenuItems_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tbCustomer_tblSalesRep" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblCreditNote_tbCustomer" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblPaymentDetails_tbCustomer" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblQuotationDetails_tbCustomer" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblServices_tbItemCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblCreditNote_tblSalesRep" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblCreditNote_tblStore" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblReturnItemDetails_tblCreditNote" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblServices_tblProductGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblQuotationDetails_tblSalesRep" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblQuotationDetails_tblStore" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblSalesRep_tblStore" ManuallyRouted="false" />
+        <AssociationConnector Association="posstoredbModel.FK_tblsize_tblUnit" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="posstoredbModel.tblSalesDetail" Width="1.5" PointX="5.75" PointY="0.625" />
+        <AssociationConnector Association="posstoredbModel.FK_tblSalesDetails_tbCustomer" />
+        <AssociationConnector Association="posstoredbModel.FK_tblCreditNote_tblSalesDetails" />
+        <AssociationConnector Association="posstoredbModel.FK_tblPaymentDetails_tblSalesDetails" />
+        <AssociationConnector Association="posstoredbModel.FK_tblSalesDetails_tblSalesRep" />
+        <AssociationConnector Association="posstoredbModel.FK_tblSalesDetails_tblStore" />
+        <AssociationConnector Association="posstoredbModel.FK_tblServiceSaleDetails_tblSalesDetails" />
+        <EntityTypeShape EntityType="posstoredbModel.Vendor" Width="1.5" PointX="26.375" PointY="5" />
+        <AssociationConnector Association="posstoredbModel.FK_invt_Item_Vendors" />
+        <EntityTypeShape EntityType="posstoredbModel.GRN_ItemDetails" Width="2.125" PointX="14.375" PointY="13.625" />
+        <EntityTypeShape EntityType="posstoredbModel.InvtItemDetailsVw" Width="1.5" PointX="3.375" PointY="10.75" />
+        <EntityTypeShape EntityType="posstoredbModel.StockView" Width="1.5" PointX="5.375" PointY="10.75" />
+        <EntityTypeShape EntityType="posstoredbModel.GRN_MainDetails" Width="2.375" PointX="28.625" PointY="4.5" />
+        <AssociationConnector Association="posstoredbModel.FK_GRN_ItemDetails_GRN_MainDetails" />
+        <AssociationConnector Association="posstoredbModel.FK_GRN_MainDetails_Vendors" />
+        <EntityTypeShape EntityType="posstoredbModel.GRNMainDetailsView" Width="1.5" PointX="24.375" PointY="15.75" />
+        <EntityTypeShape EntityType="posstoredbModel.SaleItemView" Width="1.5" PointX="0.75" PointY="7.75" />
+        <EntityTypeShape EntityType="posstoredbModel.GRNItemView" Width="1.5" PointX="25.375" PointY="24.75" />
+        <EntityTypeShape EntityType="posstoredbModel.ItemSaleDetlsVw" Width="2.25" PointX="26.375" PointY="10.75" />
+        <EntityTypeShape EntityType="posstoredbModel.tbLocation" Width="1.5" PointX="0.75" PointY="29" />
+        <AssociationConnector Association="posstoredbModel.FK_EmptyItemTransaction_tbLocations" />
+        <AssociationConnector Association="posstoredbModel.FK_tblStore_tbLocations" />
+        <EntityTypeShape EntityType="posstoredbModel.tblSalesItemDetail" Width="1.5" PointX="7.5" PointY="33.75" />
+        <AssociationConnector Association="posstoredbModel.FK_tblSalesItemDetails_invt_Item" />
+        <EntityTypeShape EntityType="posstoredbModel.tblSalesDetailsold" Width="1.5" PointX="8.25" PointY="0.75" />
+        <EntityTypeShape EntityType="posstoredbModel.tblSalesItemDetailsold" Width="1.5" PointX="7.5" PointY="42.625" />
+        <AssociationConnector Association="posstoredbModel.FK_tblSalesItemDetailsold_invt_Item" />
+        <AssociationConnector Association="posstoredbModel.FK_tblSalesDetailsold_tbCustomer" />
+        <AssociationConnector Association="posstoredbModel.FK_tblSalesDetailsold_tblSalesRep" />
+        <AssociationConnector Association="posstoredbModel.FK_tblSalesDetailsold_tblStore" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

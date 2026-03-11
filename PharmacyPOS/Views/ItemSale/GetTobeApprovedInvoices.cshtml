@@ -1,0 +1,129 @@
+﻿@model IEnumerable<PharmacyPOS.tblSalesDetail>
+
+@{
+    ViewBag.Title = "GetTobeApprovedInvoices";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+
+</style>
+<section class="content" style="padding-top:10px;">
+   
+          <div class="row" >
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+        <div class="col-md-12" >
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading " >
+                 <h4 class="box-title pull-left hidden-xs">Approve Invoices </h4>
+                <div align="right" >
+     @*<a href="#">*@@* @Html.ActionLink(" ", "Create", "Item", null, new { @class="addlink"})*@@*</a>*@ 
+   @* <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30"  /></a>
+ *@
+            </div>
+    </div>
+            <div class="panel-body" >
+                <div class="panel-group">
+                    Manage all Invoice  details in your organization.
+                </div>
+               @* <div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                        @using (Html.BeginForm("Search", "ItemSale", FormMethod.Get))
+                        {
+                            <b>Search by:</b>@Html.TextBox("search");<input type="submit" value="Search" />
+                        }
+        </div>
+                </div>*@
+             <div  class="panel-group">
+<table class="table table-hover" >
+    <tr>
+      
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Invoice No")
+        </th>
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("SalesRep")
+        </th>
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Customer")
+        </th>
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Invoiced Date")
+        </th>
+      
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Pay Type")
+        </th>
+         <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Status")
+        </th>
+       
+        <th style="background:#1c4966; color: #fcfafa;"></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.sales_id)
+        </td>
+     
+        <td>
+            @Html.DisplayFor(modelItem => item.tblSalesRep.first_name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.tbCustomer.Cusname)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.sale_date)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.sale_type)
+        </td>
+    
+        <td>
+            @Html.DisplayFor(modelItem => item.invoice_status)
+        </td>
+     
+        <td>
+             @Html.ActionLink("View ", "InvoiceApprove", "ItemSale", new { saleid = item.sales_id }, htmlAttributes:null)
+           @* @Html.ActionLink("Edit", "Edit", new {  id=item.sales_id }) |*@
+          @*  @Html.ActionLink("Details", "Details", new {  id=item.sales_id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.sales_id })*@
+            
+        </td>
+    </tr>
+}
+
+</table>
+                <br />
+                 @*<div id="paging" style="text-align:center">
+                    Page @(Model.PageCount< Model.PageNumber ?0:Model.PageNumber)
+                      of @Model.PageCount
+                     @Html.PagedListPager(Model,page => Url.Action("Index",new{page}))
+                 </div>*@
+</div>
+                </div>
+              </div>
+            </div>
+    </div>
+              </div>
+    </section>

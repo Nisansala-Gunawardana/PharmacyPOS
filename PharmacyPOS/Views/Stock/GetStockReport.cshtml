@@ -1,0 +1,114 @@
+﻿@model IEnumerable<PharmacyPOS.Models.ItemStock>
+
+@{
+    ViewBag.Title = "GetStockReport";
+}
+
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+
+</style>
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+        <div class="col-md-12" >
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading "  style="height:50px;">
+                 <h4 class="box-title pull-left hidden-xs">Stock Report</h4>
+                <div align="right" >
+   
+   @* <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30"  /></a>
+ *@
+            </div>
+    </div>
+            <div class="panel-body" >
+                <div class="panel-group">
+                   
+                </div>
+                <div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                        @using (Html.BeginForm("Search", "Branch", FormMethod.Get))
+                        {
+                            <b>Search by:</b>@Html.TextBox("search");<input type="submit" value="Search" />
+                        }
+        </div>
+                </div>
+             <div  class="panel-group">
+<table class="table table-hover">
+    <tr>
+       @* <th>
+            @Html.DisplayNameFor(model => model.itemno)
+        </th>*@
+        <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.itemgroup)
+        </th>
+        <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.itemcategory)
+        </th>
+        <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.itemname)
+        </th>
+        <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.onhand)
+        </th>
+      @*  <th>
+            @Html.DisplayNameFor(model => model.count)
+        </th>*@
+        <th style="background:#6cc1fc"></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.itemno)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.itemgroup)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.itemcategory)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.itemname)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.onhand)
+        </td>
+       @* <td>
+            @Html.DisplayFor(modelItem => item.count)
+        </td>*@
+        <td>
+           
+        </td>
+    </tr>
+}
+
+</table>
+<div>
+   <div><a href="@Url.Action("Report", new { id="PDF"})">Get PDF Report</a></div> 
+    <div><a href="@Url.Action("Report", new { id="Excel"})">Get Excel Report</a></div>
+    <div><a href="@Url.Action("Report", new { id="Word"})">Get Word Report</a></div>
+          
+</div>
+</div>
+                </div>
+              </div>
+            </div>
+    </div>

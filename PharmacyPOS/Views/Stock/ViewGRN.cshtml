@@ -1,0 +1,300 @@
+﻿@model PharmacyPOS.Models.GRNDetails
+
+@{
+    ViewBag.Title = "ViewGRN";
+}
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+     .lblfcolor
+    {
+        color:GrayText;
+        /*font-size:medium;*/
+    }
+</style>
+
+<script type="text/javascript">
+    function PrintDivContent(divId) {
+        var printContent = document.getElementById(divId);
+        var WinPrint = window.open('', '', 'left=0,top=0,toolbar=0,status=0');
+        WinPrint.document.write(printContent.innerHTML);
+        WinPrint.document.close();
+        WinPrint.focus();
+        WinPrint.print();
+    }
+</script>
+<section class="content" style="padding-top:10px;">
+   
+          <div class="row" >
+        <div class="col-md-12">
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading">
+                 <h4 class="box-title">Good Receive Note Details</h4>
+            </div>
+    
+            <div class="panel-body" >
+             <div  class="panel-group">
+
+        <form role="form">
+            <div class="box-body">
+             <div class="container-fluid">
+         <div class="row">
+            @* <div><a href="javascript:PrintDivContent('contentdiv');">Print</a></div>*@
+       <div id="contentdiv">
+<table  style="width:85%;">
+  <tr>
+    <td rowspan="5" style="text-align:left;padding-left:20px;vertical-align:top;">@*<img src="~/Content/dist/img/Logo-copy.png" style="width:100px;height:100px;"/>*@</td>
+    <td style="text-align:left;"><div style="font:bold;font-size:xx-large;width:550px;">@ViewBag.Company </div></td>
+    <td colspan="4" style="padding-left:30px;">&nbsp;        </td>
+  </tr>
+  <tr>
+      <td style="text-align:left;width:550px;">@ViewBag.Address1</td>
+    <td colspan="3" rowspan="2" style="padding-left:10px;width:150px;"><div style="font:bold;font-size:xx-large;width:150px;color:#fda914;">GRN</div></td>
+ </tr>
+ <tr>
+     <td style="text-align:left;width:550px;vertical-align:top;">Tel: @ViewBag.Phone1 /@ViewBag.Phone2</td>
+  </tr>
+  <tr>
+      <td rowspan="2" style="text-align:left;width:550px;vertical-align:top;">E-Mail:@ViewBag.Email</td>
+    <td style="padding-left:20px;width:150px;color:#fda914;">GRN #: </td>
+    <td style="width:150px;">@Html.DisplayFor(model=>model.grn_no)</td>
+  </tr>
+    <tr>
+    <td style="padding-left:20px;color:#fda914;">GRN Date:</td>
+    <td style="width:200px;">@DateTime.Parse(Html.DisplayFor(model=>model.grn_date).ToString()).ToString("dd/MM/yyyy")</td>
+  </tr>
+  @*<tr>
+    <td><div style="padding-left:20px;">No.7 Garden City,</div> </td>
+    <td  rowspan="4">&nbsp;</td>
+    <td ><div style="padding-left:20px;">Tel : 011 2243323 </div></td>
+  </tr>
+  <tr>
+    <td><div style="padding-left:20px;">Minuwangoda Road, </div></td>
+    <td> <div style="padding-left:40px;">: 077 3074488  </div></td>
+  </tr>
+  <tr>
+    <td><div style="padding-left:20px;">Ekala,</div></td>
+    <td><div style="padding-left:20px;">Fax: 011 2243323 </div></td>
+  </tr>
+  <tr>
+    <td><div style="padding-left:20px;">Ja-Ela.</div></td>
+    <td>&nbsp;</td>
+  </tr>*@
+  <tr>
+    <td ><div style="padding-left:20px;width:180px;">Invoice Number : @Html.DisplayFor(model=>model.invoice_no)</div></td>
+    <td style="width:60%;">@*<div style="text-align:center;">Invoice Number : @Html.DisplayFor(model=>model.invoice_no)</div>*@<div style="text-align:center;">Supplier : @Html.DisplayFor(model=>model.vendor)</div></td>
+    <td><div style="padding-left:20px;width:150px;">Good Received Date:</div>@*<div style="padding-left:20px;">GRN Date:@Html.DisplayFor(model=>model.grn_date)</div>*@</td>
+       <td style="width:160px;">@DateTime.Parse(Html.DisplayFor(model=>model.goodreceived_date).ToString()).ToString("dd/MM/yyyy")</td>
+  </tr>
+    <tr>
+    <td><div style="padding-left:20px;width:160px;">Invoice Amount  : @Html.DisplayFor(model => model.total_amount) </div></td>
+    <td><div style="padding-left:20px;width:160px;">PO Number : @Html.DisplayFor(model=>model.po_no) </div></td>
+    <td>@*<div style="padding-left:20px;">Good Received Date:@Html.DisplayFor(model=>model.goodreceived_date)</div>*@</td>
+  </tr>
+    <tr>
+        <td>&nbsp;</td>
+         <td>&nbsp;</td>
+         <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td colspan="3" style="padding-left:20px;">
+        <table  class="table-bordered" style="width:95%;">
+            <tr>
+                <th style="background:#C4C4C4;text-align:left;padding-left:10px;">
+                    @Html.DisplayName("Description")
+                </th>
+                <th style="background:#C4C4C4;text-align:left;padding-left:10px;">
+                    @Html.DisplayName("Batch")
+                </th>
+                <th style="background:#C4C4C4;text-align:left;padding-left:10px;">
+                    @Html.DisplayName("Exp Date")
+                </th>
+                <th style="background:#C4C4C4;text-align:left;padding-left:10px;">
+                    @Html.DisplayName("Qty Received")
+                </th>
+                <th style="background:#C4C4C4;text-align:left;padding-left:10px;">
+                    @Html.DisplayName("UnitPrice")
+                </th>
+                <th style="background:#C4C4C4;text-align:left;padding-left:10px;">
+                    @Html.DisplayName("Amount")
+                </th>
+
+            </tr>
+
+@foreach (var item in Model.GRNItemDetails) {
+            <tr>
+
+                <td>
+                    @Html.DisplayFor(model => item.item_name)
+                </td>
+                <td style="text-align:center;">
+                    @Html.DisplayFor(model => item.batch_code)
+                </td>
+                <td style="text-align:center;">
+                    @Html.DisplayFor(model => item.expiry_date)
+                </td>
+                <td style="text-align:center;">
+                    @Html.DisplayFor(model => item.qty_received)
+                </td>
+                <td style="text-align:center;">
+                    @Html.DisplayFor(model => item.unit_price)
+                </td>
+                <td style="text-align:center;">
+                    @Html.DisplayFor(model => item.total)
+                </td>
+
+            </tr>
+
+}
+            <tr>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td style="text-align:center;font:bolder;">Total:</td>
+                <td style="text-align:center;font:bolder;">@ViewBag.FullTotal</td>
+            </tr>
+</table></td>
+  </tr>
+</table>
+
+</div>
+       @* <hr class="divider"  />*@
+             <hr class="divider"  />
+                
+    <div><a href="javascript:PrintDivContent('contentdiv');" class="btn btn-success">Print Invoice</a>
+                 <input type="button" id="cmd" value="Export to PDF" class="btn btn-primary"/>
+    </div>
+     @* <div class="form-group" style="padding-left:50px;">
+         <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.groupid,"Group :", new {@class="lblfcolor" })
+          </div>
+        <div  class="col-xs-3 ">   @Html.DisplayFor(model => model.tblProductGroup.pgroup) 
+          </div>
+        
+        </div>
+                 </div>
+                  <div class="form-group" style="padding-left:50px;">
+         <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.item_category,"Category :", new {@class="lblfcolor" })
+          </div>
+        <div  class="col-xs-3 ">   @Html.DisplayFor(model => model.tbItemCategory.category) 
+          </div>
+        
+        </div>
+                 </div>
+                *@
+       @*   <hr class="divider" />*@
+        @* <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.item_brand, "Brand :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-6 ">      @Html.DisplayFor(model => model.tbBrand.brand) 
+          </div>
+                    
+        </div>
+        </div>
+
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.item_name, "Item Name :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-6 ">      @Html.DisplayFor(model => model.item_name) 
+          </div>
+                    
+        </div>
+        </div>
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.rol, "Re-Order Leval :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-6 ">      @Html.DisplayFor(model => model.rol) 
+          </div>
+                    
+        </div>
+        </div>
+       <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.ropoint, "Re-Order Point :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-6 ">      @Html.DisplayFor(model => model.ropoint) 
+          </div>
+                    
+        </div>
+        </div>
+         <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.store_id, "Store :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-6 ">      @Html.DisplayFor(model => model.tblStore.st_name) 
+          </div>
+                    
+        </div>
+        </div>
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.item_status,"Status :", new {@class="lblfcolor" })</div>
+        <div class="col-md-3">  @Html.DisplayFor(model => model.item_status) 
+            </div>
+        </div>
+        </div>
+     *@
+        </div>
+     @*   <div class="box-footer">
+        <p style="padding-left:200px;">
+              <a href="#" > @Html.ActionLink("  Edit   ", "Edit", "Item",  new {  id=Model.item_no }, new {@class="btn btn-primary " })</a>
+              <a href="#" > @Html.ActionLink("  Back   ", "Index", "Item", null, new {@class="btn btn-primary " })</a>
+     
+        </p>
+           </div>*@
+                 </div>
+               @* </div>*@
+            </form>
+      </div>
+     </div>
+    </div>
+    </div>
+   </div>
+  </section>
+<script src="~/Scripts/jquery-3.0.0.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.22/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+<script type="text/javascript">
+    function PrintDivContent(divId) {
+        var printContent = document.getElementById(divId);
+        var WinPrint = window.open('', '', 'left=0,top=0,toolbar=0,status=0');
+        WinPrint.document.write(printContent.innerHTML);
+        WinPrint.document.close();
+        WinPrint.focus();
+        WinPrint.print();
+    }
+
+    $('#cmd').click(function () {
+        html2canvas($('#contentdiv')[0], {
+            onrendered: function (canvas) {
+                var data = canvas.toDataURL();
+                var docDefinition = {
+                    content: [{
+                        image: data,
+                        width: 500
+                    }]
+                };
+                pdfMake.createPdf(docDefinition).download("GRN.pdf");
+            }
+        });
+    });
+    
+</script>

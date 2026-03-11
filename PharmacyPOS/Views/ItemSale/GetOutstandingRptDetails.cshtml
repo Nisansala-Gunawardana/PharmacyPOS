@@ -1,0 +1,612 @@
+﻿@model IEnumerable<PharmacyPOS.Models.OutstandingRptDetails>
+@{
+    ViewBag.Title = "GetOutstandingRptDetails";
+    WebGrid grid = new WebGrid(source: Model, canSort: false);
+    Layout = "";
+    DateTime sdate;
+    double totinv = 0.0;
+    double totpaid = 0.0;
+   double totdue = 0.0;
+   double totdue1 = 0.0;
+   double totdue2 = 0.0;
+  double totdue3 = 0.0;
+  double totdue4 = 0.0;
+  double totdue5 = 0.0;
+  double ftotinv = 0.0;
+  double ftotpaid = 0.0;
+  double ftotdue = 0.0;
+  double ftotdue1 = 0.0;
+  double ftotdue2 = 0.0;
+  double ftotdue3 = 0.0;
+  double ftotdue4 = 0.0;
+  double ftotdue5 = 0.0;
+  
+}
+
+<style type="text/css">
+    /*Here I will write some css for looks good*/
+    th, td {
+        padding: 5px;
+    }
+
+    th {
+        /*background-color: rgb(248, 248, 248);*/
+        background-color:#1c4966;
+        color:white;
+    }
+
+    #gridT, #gridT tr {
+        border: 1px solid #0D857B;
+    }
+
+    #subT, #subT tr {
+        border: 1px solid #f3f3f3;
+    }
+    #subT {
+        margin: 0px 0px 0px 10px;
+        padding: 5px;
+        width: 95%;
+    }
+        #subT th {
+            font-size: 12px;
+            color:white;
+        }
+
+    .hoverEff {
+        cursor: pointer;
+    }
+
+        .hoverEff:hover {
+            background-color: rgb(248, 242, 242);
+        }
+
+    .expand {
+        /*background-image:url('../Content/images/pm.png');*/
+        background-position-x: -22px;
+        background-repeat: no-repeat;
+    }
+
+    .collapse1 {
+        /*background-image: url('../Content/images/pm.png');*/
+        background-position-x: -2px;
+        background-repeat: no-repeat;
+     
+    }
+</style>
+@*<style>
+     th, td {
+                    padding:5px;
+                }
+                th 
+                {
+                    background-color:rgb(248, 248, 248);        
+                }
+                #gridT,  #gridT tr {
+                    border:1px solid #0D857B;
+                } 
+                #subT,#subT tr {
+                    border:1px solid #f3f3f3;
+                }
+                #subT {
+                    margin:0px 0px 0px 10px;
+                    padding:5px;
+                    width:95%;
+                }
+                #subT th {
+                    font-size:12px;
+                }
+                .hoverEff {
+                    cursor:pointer;
+                }
+                .hoverEff:hover {
+                    background-color:rgb(248, 242, 242);
+                }
+                .expand {
+                    background-image: url('../Content/dist/img/pm.png');
+                    background-position-x: -22px;
+                    background-repeat:no-repeat;
+                }
+                .collapse1  {
+                    background-image: url('../Content/dist/img/pm.png');
+                    background-position-x: -2px; 
+                    background-repeat:no-repeat;
+                }
+
+  /*table.gridtable {
+        font-family: verdana,arial,sans-serif;
+        font-size: 11px;
+        color: #333333;
+        border-width: 1px;
+        border-color: #666666;
+        border-collapse: collapse;
+    }
+
+        table.gridtable th {
+            border-width: 1px;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #dedede;
+        }
+
+        table.gridtable td {
+            border-width: 1px;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #ffffff;
+        }
+
+    th, td {
+        padding: 5px;
+    }
+
+    th {
+        background-color: rgb(248, 248, 248);
+    }
+
+    #subT, #subT tr {
+        border: 1px solid #f3f3f3;
+    }
+
+    #subT {
+        margin: 0px 0px 0px 10px;
+        padding: 5px;
+        width: 95%;
+        border-collapse: collapse;
+    }
+
+        #subT th {
+            font-size: 12px;
+        }
+
+    .hoverEff {
+        cursor: pointer;
+        width: 25px;
+    }
+
+        .hoverEff:hover {
+            background-color: rgb(248, 242, 242);
+        }
+
+    #main .expand {
+        background: url('../Content/dist/img/pm.png') no-repeat scroll -2px center rgba(0, 0, 0, 0);
+        display: table-cell;
+    }
+
+    #main .collapse {
+        background: url('../Content/dist/img/pm.png') no-repeat scroll -22px center rgba(0, 0, 0, 0);
+        display: table-cell;
+    }*/
+     
+
+          
+            
+    </style>*@
+@*@using (Html.BeginForm("PaymentReport", "ItemSale", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+*@<div>
+  @* <input type="submit" value="Report" />
+      <div align="right" style="padding-right:30px;"><a href="@Url.Action("Report", new { id="PDF"})" class="btn btn-success">Export to PDF</a></div>*@
+      @*  @Html.ActionLink("Report","Report",Model)*@
+   @* <a href="@Url.Action("Report", new { id="PDF",list= Model})"></a>PDF Report*@
+
+</div>
+    <div id="reportcontent">
+     <div style="align-items:center">
+               <table style="vertical-align:middle;">
+                    <tr>
+                        <td  rowspan="7"><img src="~/Content/dist/img/Logo-copy.png" style="width:150px;height:150px;padding-right:30px;"/></td>
+                        <td style="font-size:larger">@ViewBag.Company</td>
+                        <td style="text-align:right;padding-left:150px;"><div style="font-size:large">Outstanding Customer Report </div></td>
+                    </tr>
+                    <tr>
+                        <td>@ViewBag.Address1</td>
+                        <td style="text-align:right;padding-left:150px;">Date: @DateTime.Now.ToShortDateString()</td>
+                    </tr>
+                    <tr>
+                        <td>Tel: @ViewBag.Phone1 /@ViewBag.Phone2</td>
+                    </tr>
+                   <td></td>
+                    @*<tr>
+                      <td>Fax: +94-115245011,</td>
+                        <td></td>
+                    </tr>*@
+                    <tr>
+                        <td>E-Mail:@ViewBag.Email</td>
+                        <td></td>
+                    </tr>
+                    @*<tr>
+                      <td>WWW.emexmedical.com</td>
+                        <td></td>
+                    </tr>*@
+                    <tr>
+                        <td colspan="3">  </td>
+					</tr>
+                   
+                </table>
+                     </div>
+                 <hr class="divider"  />
+        <div id="main" style="padding:25px; background-color:white;">
+       <table style="width:95%;">
+    <tr>
+        <td style="background:#C4C4C4;text-align:left;padding-left:10px;width:100px;">
+            @Html.DisplayName("Name")
+        </td>
+        <td style="background:#C4C4C4;text-align:center;">
+           
+            <table style="width:100%">
+                <tr>
+                    <td style="width:100px;"> @Html.DisplayName("Date")</td>
+                     <td style="width:100px;"> @Html.DisplayName("Invoice")</td>
+                      <td style="width:100px;">  @Html.DisplayName("Invoice Amount")</td>
+                      <td style="width:100px;">   @Html.DisplayName("Paid Amount")</td>
+                   @*   <td style="width:100px;"> @Html.DisplayName("Due Amount")</td>*@
+                     <td style="width:100px;"> @Html.DisplayName("0-30")</td>
+                    <td style="width:100px;"> @Html.DisplayName("31-45")</td>
+                    <td style="width:100px;"> @Html.DisplayName("46-60")</td>
+                    <td style="width:100px;"> @Html.DisplayName("61-90")</td>
+                    <td style="width:100px;"> @Html.DisplayName("90+")</td>
+                    
+                </tr>
+            </table>
+        </td>
+       @* <th style="background:#C4C4C4;text-align:center;">
+           
+        </th>
+         <th style="background:#C4C4C4;text-align:center;">
+           
+        </th>
+         <th style="background:#C4C4C4;text-align:center;">
+          
+        </th>
+        <th style="background:#C4C4C4;text-align:center;">
+           
+        </th>*@
+       
+    </tr>
+
+@foreach (var item in Model) {
+    
+    <tr>
+        
+        <td style="padding-left:10px;width:100px;">
+            @Html.DisplayFor(model=>item.customer.Cusname)
+             
+
+        </td>
+        <td>
+            <table style="width:100%">
+               
+                @foreach (var sd in item.salesDetails) {
+                    int ddays = System.DateTime.Today.Subtract(Convert.ToDateTime(sd.sale_date)).Days;
+                   
+                     totinv = totinv + Convert.ToDouble(sd.invoice_amount);
+                     totpaid = totpaid + Convert.ToDouble(sd.paid_amount);
+                   totdue = totdue + Convert.ToDouble(sd.due_amount);
+                   ViewBag.invtot = totinv;
+                   ViewBag.paidtot = totpaid;
+                   ViewBag.duetot = totdue;
+                 
+                <tr>
+                    <td style="text-align:center;width:100px;">
+            @DateTime.Parse(Html.DisplayFor(model => sd.sale_date).ToString()).ToShortDateString()
+        </td>
+                    <td style="text-align:center;width:100px;">
+            @Html.DisplayFor(model=>sd.sales_id)
+        </td>
+                    <td style="text-align:center;width:100px;">
+            @Html.DisplayFor(model=>sd.invoice_amount)
+        </td>
+                    <td style="text-align:center;width:100px;">
+            @Html.DisplayFor(model=>sd.paid_amount)
+        </td>
+                    @*<td style="text-align:center;width:100px;">
+            @Html.DisplayFor(model=>sd.due_amount)
+        </td>*@
+                     <td style="text-align:center;width:100px;">
+                         @if (ddays > 0 && (ddays <= 30))
+                         {
+                             @Html.DisplayFor(model=>sd.due_amount)
+                             totdue1 = totdue1 + Convert.ToDouble(sd.due_amount);
+                         }
+                     </td>
+                    <td style="text-align:center;width:100px;">
+                         @if (ddays > 31 && (ddays <= 45))
+                         {
+                             @Html.DisplayFor(model=>sd.due_amount)
+                             totdue2 = totdue2 + Convert.ToDouble(sd.due_amount);
+                         }
+                    </td>
+                    <td style="text-align:center;width:100px;"> 
+                         @if (ddays > 46 && (ddays <= 60))
+                         {
+                             @Html.DisplayFor(model=>sd.due_amount)
+                             totdue3 = totdue3 + Convert.ToDouble(sd.due_amount);
+                         }</td>
+                    <td style="text-align:center;width:100px;">
+                         @if (ddays > 61 && (ddays <= 90))
+                         {
+                             @Html.DisplayFor(model=>sd.due_amount)
+                             totdue4 = totdue4 + Convert.ToDouble(sd.due_amount);
+                         }</td>
+                    <td style="text-align:center;width:100px;">
+                        @if (ddays > 90)
+                         {
+                             @Html.DisplayFor(model=>sd.due_amount)
+                             totdue5 = totdue5 + Convert.ToDouble(sd.due_amount);
+                         } </td>
+
+                  @if (totdue1 > 0)
+                    {
+                        ViewBag.duetot1 = totdue1;
+                    }
+                    @if (totdue2 > 0)
+                    {
+                        ViewBag.duetot2 = totdue2;
+                    }
+                   @if (totdue3 > 0)
+                    {
+                        ViewBag.duetot3 = totdue3;
+                    }
+                    @if (totdue4 > 0)
+                    {
+                        ViewBag.duetot4 = totdue4;
+                    }
+                    @if (totdue5 > 0)
+                    {
+                        ViewBag.duetot5 = totdue5;
+                    }
+                </tr>
+                    
+                }
+                 <tr style="background-color:lightgray">
+                    <td style="text-align:center;width:100px;">
+           
+        </td>
+                    <td style="text-align:center;width:100px;">
+            Total
+        </td>
+                    <td style="text-align:center;width:100px;">
+
+           @ViewBag.invtot
+        </td>
+                    <td style="text-align:center;width:100px;">
+           @ViewBag.paidtot
+        </td>
+                 @*   <td style="text-align:center;width:100px;">
+         @ViewBag.duetot
+        </td>*@
+                     <td style="text-align:center;width:100px;">@ViewBag.duetot1</td>
+                    <td style="text-align:center;width:100px;"> @ViewBag.duetot2</td>
+                    <td style="text-align:center;width:100px;"> @ViewBag.duetot3</td>
+                    <td style="text-align:center;width:100px;">@ViewBag.duetot4 </td>
+                    <td style="text-align:center;width:100px;">@ViewBag.duetot5 </td>
+                </tr>
+            </table>
+        </td>
+            
+    </tr>
+    ftotinv = ftotinv + totinv;
+    ftotpaid = ftotpaid + totpaid;
+    ftotdue = ftotdue+totdue;
+            ftotdue1 = ftotdue1+totdue1;
+                 ftotdue2 = ftotdue2+totdue2;
+                 ftotdue3 = ftotdue3+totdue3;
+                 ftotdue4 = ftotdue4+totdue4;
+                 ftotdue5 = ftotdue5+totdue5;
+                 if (ftotinv > 0)
+                 {
+                     ViewBag.finvtot = ftotinv;
+                 }
+                 if (ftotpaid > 0)
+                 {
+                     ViewBag.fpaidtot = ftotpaid;
+                 }
+                 //ViewBag.fduetot = ftotdue;
+                 if (ftotdue1 > 0)
+                 {
+                     ViewBag.fduetot1 = ftotdue1;
+                 }
+                 if (ftotdue2 > 0)
+                 {
+                     ViewBag.fduetot2 = ftotdue2;
+                 }
+                 if (ftotdue3 > 0)
+                 {
+                     ViewBag.fduetot3 = ftotdue3;
+                 }
+                 if (ftotdue4 > 0)
+                 {
+                     ViewBag.fduetot4 = ftotdue4;
+                 }
+                 if (ftotdue5 > 0)
+                 {
+                     ViewBag.fduetot5 = ftotdue5;
+                 }
+     totinv = 0.0;
+    totpaid = 0.0;
+   totdue = 0.0;
+    totdue1 = 0.0;
+   totdue2 = 0.0;
+    totdue3 = 0.0;
+  totdue4 = 0.0;
+   totdue5 = 0.0;
+   ViewBag.invtot = "";
+   ViewBag.paidtot = "";
+     ViewBag.duetot = "";
+    ViewBag.duetot1 ="";
+    ViewBag.duetot2 ="";
+    ViewBag.duetot3 = "";
+    ViewBag.duetot4 = "";
+    ViewBag.duetot5 = "";
+}
+
+ <tr>
+        <td style="background:#C4C4C4;text-align:left;padding-left:10px;width:100px;">
+           
+        </td>
+        <td style="background:#C4C4C4;text-align:center;">
+           
+            <table style="width:100%">
+                <tr>
+                    <td style="text-align:center;width:100px;"> </td>
+                     <td style="text-align:center;width:100px;">Summary</td>
+                      <td style="text-align:center;width:100px;">  @ViewBag.finvtot</td>
+                      <td style="text-align:center;width:100px;">   @ViewBag.fpaidtot</td>
+                     @* <td style="text-align:center;width:100px;">@ViewBag.fduetot</td>*@
+                     <td style="text-align:center;width:100px;"> @ViewBag.fduetot1</td>
+                    <td style="text-align:center;width:100px;"> @ViewBag.fduetot2</td>
+                    <td style="text-align:center;width:100px;"> @ViewBag.fduetot3</td>
+                    <td style="text-align:center;width:100px;"> @ViewBag.fduetot4</td>
+                    <td style="text-align:center;width:100px;"> @ViewBag.fduetot5</td>
+                    
+                </tr>
+            </table>
+        </td>
+       @* <th style="background:#C4C4C4;text-align:center;">
+           
+        </th>
+         <th style="background:#C4C4C4;text-align:center;">
+           
+        </th>
+         <th style="background:#C4C4C4;text-align:center;">
+          
+        </th>
+        <th style="background:#C4C4C4;text-align:center;">
+           
+        </th>*@
+       
+    </tr>
+
+</table>
+      
+@*                                     @grid.GetHtml(
+                                         //tableStyle: "table",
+                                         htmlAttributes: new { id = "gridT",width="900px"},
+                                         columns: grid.Columns(
+                                             //grid.Column("customer.first_name", "SalesRep"),
+                                             grid.Column("customer.Cusname", "Customer"),
+                                             //grid.Column("sales_id", "Invoice #", canSort: false),
+                                             //grid.Column("invoice_amount","Invoice Amount", canSort: false),
+                                             //grid.Column("paid_amount","Paid Amount", canSort: false),
+                                             //grid.Column("due_amount","Due Amount", canSort: false),
+                                             //grid.Column("invoice_status","Status", canSort: false),*@
+                                            @* grid.Column("invoice.sales_id", "sales_id", format: @<input id="checkbox" type="checkbox" value="@item.sales_id" onclick="DoAdd(this)" />),*@
+
+            @*
+                                                //        grid.Column(format: (item) =>
+                                                //        {
+                                                //            WebGrid subGrid = new WebGrid(source: item.salesDetails);
+                                                //            return subGrid.GetHtml(
+                                                //                htmlAttributes: new { id = "subT" },
+                                                //                columns: subGrid.Columns(
+                                                //                 subGrid.Column("sale_date", "Invoice Date", canSort: false),
+                                                //                    subGrid.Column("sales_id", "Invoice ID", canSort: false),
+                                                //                    subGrid.Column("invoice_amount", "Invoice Amount", canSort: false),
+                                                //                     subGrid.Column("paid_amount", "Paid Amount", canSort: false),
+                                                //                      subGrid.Column("due_amount", "Due Amount", canSort: false)//,
+                                                //                     //subGrid.Column("chequedue_date", "Cheque Due Date", canSort: false),
+                                                //                     // subGrid.Column("pay_amount", "Pay Amount", canSort: false),
+                                                //                     //  subGrid.Column("payment_date", "Payment Date", canSort: false),
+                                                //                     // subGrid.Column("balance_amount", "Balance Amount", canSort: false)
+                                                //                    )
+                                                                    
+                                                //                );
+                                                //        }
+                                                //        )
+                                                //    )
+                                                //)
+   @* }*@
+            </div>
+        </div>
+    
+    <hr class="divider"  />
+                
+    <div><a href="javascript:PrintDivContent('reportcontent');" class="btn btn-success">Print Report</a>
+                 <input type="button" id="cmd" value="Export to PDF" class="btn btn-primary"/>
+    </div>
+@*@section Scripts{*@
+   @* <script src="~/Scripts/jquery-3.5.1.min.js"></script>*@
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.22/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+    <script type="text/javascript">
+        function PrintDivContent(divId) {
+            var printContent = document.getElementById(divId);
+            var WinPrint = window.open('', '', 'left=0,top=0,toolbar=0,status=0');
+            WinPrint.document.write(printContent.innerHTML);
+            WinPrint.document.close();
+            WinPrint.focus();
+            WinPrint.print();
+        }
+
+        $('#cmd').click(function () {
+            alert('niha');
+            html2canvas($('#reportcontent')[0], {
+                onrendered: function (canvas) {
+                    var data = canvas.toDataURL();
+                    var docDefinition = {
+                        content: [{
+                            image: data,
+                            width: 500
+                        }]
+                    };
+                    pdfMake.createPdf(docDefinition).download("InvoicePaymentReport.pdf");
+                }
+            });
+        });
+        //$(document).ready(function () {
+        //    var size = $("#main #gridT > thead > tr >th").length; // get total column
+        //    $("#main #gridT > thead > tr >th").last().remove(); // remove last column
+        //    $("#main #gridT > thead > tr").prepend("<th></th>"); // add one column at first for collapsible column
+        //    $("#main #gridT > tbody > tr").each(function (i, el) {
+        //        $(this).prepend(
+        //                $("<td>V</td>")
+        //                .addClass("expand")
+        //                .addClass("hoverEff")
+        //                .attr('title', "click for show/hide")
+        //            );
+
+        //        //Now get sub table from last column and add this to the next new added row
+        //        var table = $("table", this).parent().html();
+        //        //add new row with this subtable
+        //        $(this).after("<tr><td></td><td style='padding:5px; margin:0px;' colspan='" + (size - 1) + "'>" + table + "</td></tr>");
+        //        $("table", this).parent().remove();
+        //        // ADD CLICK EVENT FOR MAKE COLLAPSIBLE
+        //        $(".hoverEff", this).on("click", function () {
+        //            $(this).parent().closest("tr").next().slideToggle(100);
+        //            $(this).toggleClass("expand collapse1");
+        //        });
+        //    });
+
+        //    //by default make all subgrid in collapse1 mode
+        //    $("#main #gridT > tbody > tr td.expand").each(function (i, el) {
+        //        $(this).toggleClass("expand collapse1");
+        //        $(this).parent().closest("tr").next().slideToggle(100);
+        //    });
+
+        //});
+
+        $(document).ready(function () {
+            var invtotal = 0;
+
+            $('#subT').each(function () {
+
+                $('#subT').each(function () {
+                   // alert('nisha');
+                    invtotal = invtotal + parseFloat($(this)[3].innerHTML.toLocaleString());
+                    alert(invtotal);
+                });
+                //var size = $("#subT > thead > tr").length;
+                //alert(size);
+                //if (size > 0) {
+                //    $('#subT > tbody').append('<tr><td><b>subTotal</b></td><td><b>' + total.toFixed(2) + '</b></td></tr>');
+                //}
+                $('#subT > tbody').append('<tr><td></td><td><b>Total</b></td><td><b>' + invtotal.toFixed(2) + '</b></td><td>0.0</td><td>0.0</td></tr>');
+            });
+            //$('tbody').append('<tr><td><b>Total</b></td><td><b>' + total.toFixed(2) + '</b></td></tr>');
+        });
+    </script>
+@*}*@

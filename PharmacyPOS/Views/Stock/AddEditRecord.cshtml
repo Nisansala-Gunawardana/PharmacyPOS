@@ -1,0 +1,114 @@
+﻿@model PharmacyPOS.Models.ItemStock
+  @*@Scripts.Render("Scripts/jquery.unobtrusive-ajax.min.js")
+       @Scripts.Render("/Scripts/jquery.unobtrusive-ajax.js")
+       @Scripts.Render("/Scripts/jquery-migrate-1.2.1.js")*@
+@using (Ajax.BeginForm("AddEditRecord", "Stock", null, new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "update-message", InsertionMode = InsertionMode.Replace }, new { @id="updatestockform"}))
+{
+
+    @Html.ValidationSummary(true)
+
+ 
+    <div id="update-message" class="error invisible"></div>
+    <fieldset>
+
+        <legend>Student</legend>
+
+        @if (ViewBag.IsUpdate == true)
+        {
+
+            @Html.HiddenFor(model => model.itemno)
+
+        }
+        
+        <div class="editor-label">
+
+            @Html.LabelFor(model => model.itemgroup)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.DisplayFor(model => model.itemgroup)
+
+           @* @Html.ValidationMessageFor(model => model.Name)*@
+
+        </div>
+
+        <div class="editor-label">
+
+            @Html.LabelFor(model => model.itemcategory)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.DisplayFor(model => model.itemcategory)
+
+          @*  @Html.ValidationMessageFor(model => model.Age)*@
+
+        </div>
+
+        <div class="editor-label">
+
+            @Html.LabelFor(model => model.itemname)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.DisplayFor(model => model.itemname)
+
+          @*  @Html.ValidationMessageFor(model => model.State)*@
+
+        </div>
+
+        <div class="editor-label">
+
+            @Html.LabelFor(model => model.onhand)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.DisplayFor(model => model.onhand)
+
+          @*  @Html.ValidationMessageFor(model => model.Country)*@
+
+        </div>
+         <div class="editor-label">
+
+            @Html.LabelFor(model => model.count)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.EditorFor(model => model.count)
+
+            @Html.ValidationMessageFor(model => model.count)
+
+        </div>
+
+        <p>
+
+            @if (ViewBag.IsUpdate == true)
+            {
+
+                <input type="submit" value="Update" id="btnUpdate" name="cmd" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" />
+
+            }
+
+            else
+            {
+
+                <input type="submit" value="Save" id="btnSave" name="cmd" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" />
+
+            }
+
+            <input type="button" value="Cancel" id="btncancel" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" />
+
+        </p>
+
+    </fieldset>
+
+}

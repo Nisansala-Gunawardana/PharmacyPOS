@@ -1,0 +1,373 @@
+﻿@model PharmacyPOS.Models.ItemSales
+
+@{
+    ViewBag.Title = "ViewCreditNote";
+    
+}
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+     .lblfcolor
+    {
+        color:GrayText;
+        /*font-size:medium;*/
+    }
+</style>
+
+<section class="content" style="padding-top:10px;">
+   
+          <div class="row" >
+        <div class="col-md-12">
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading">
+                 <h4 class="box-title">Return Note</h4>
+            </div>
+    
+            <div class="panel-body" >
+             <div  class="panel-group">
+
+        <form role="form">
+            <div class="box-body">
+             <div class="container-fluid">
+         <div class="row">
+          
+           
+       <div id="contentdiv">
+           
+<table  style="width:85%;">
+  <tr>
+    <td rowspan="5" style="text-align:left;padding-left:20px;vertical-align:top;"><img src="~/Content/dist/img/Logo-copy.png" style="width:100px;height:100px;"/></td>
+    <td style="text-align:left;"><div style="font:bold;font-size:xx-large;width:550px;">@ViewBag.Company </div></td>
+    <td colspan="4" style="padding-left:30px;">&nbsp;        </td>
+  </tr>
+  <tr>
+      <td style="text-align:left;width:550px;">@ViewBag.Address1</td>
+    <td colspan="3" rowspan="2" style="padding-left:20px;width:150px;"><div style="font:bold;font-size:xx-large;width:150px;color:#fda914;">Return Note</div></td>
+ </tr>
+  <tr>
+      <td style="text-align:left;width:550px;vertical-align:top;">Tel:@ViewBag.Phone1 /@ViewBag.Phone2</td>
+  </tr>
+  <tr>
+      <td rowspan="2" style="text-align:left;width:550px;vertical-align:top;">E-Mail:@ViewBag.Email</td>
+    <td style="padding-left:20px;width:150px;color:#fda914;">Order #: </td>
+    <td style="width:150px;">@Html.DisplayFor(model=>model.sales_id)</td>
+  </tr>
+  <tr>
+    <td style="padding-left:20px;color:#fda914;">Date:</td>
+    <td style="width:200px;">@DateTime.Parse(Html.DisplayFor(model=>model.sale_date).ToString()).ToShortDateString()</td>
+  </tr>
+  @*<tr>
+      <td colspan="2">&nbsp;</td>
+    <td rowspan="3">&nbsp;</td>
+      <td colspan="2" >&nbsp;</td>
+  </tr>*@
+  <tr>
+      <td colspan="2" style="padding-left:22px;">
+          <table style="width:524px;border:0px;">
+        <tr>
+          <td style="width:102px;color:#fda914;">Billing Address: </td>
+          <td style="width:412px;">@Html.DisplayFor(model=>model.custname)</td>
+        </tr>
+        <tr>
+          <td style="width:102px;">&nbsp;</td>
+          <td style="width:412px;">@Html.DisplayFor(model=>model.cust_address)</td>
+        </tr>
+        @*<tr>
+          <td style="width:102px;text-align:right;padding-right:12px;">Contact: </td>
+          <td style="width:412px;">@Html.DisplayFor(model=>model.tbCustomer.)</td>
+        </tr>*@
+        <tr>
+          <td style="width:102px;text-align:right;padding-right:12px;color:#fda914;">Phone:</td>
+          <td style="width:412px;">@Html.DisplayFor(model=>model.tbCustomer.Custelephone)</td>
+        </tr>
+      </table></td>
+    <td colspan="2" >&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="2"><div style="padding-left:20px;"></div></td>
+    <td colspan="2"><div style="padding-left:20px;"></div></td>
+  </tr>
+
+  <tr>
+    <td colspan="5" style="padding-top:30px;padding-left:20px;">@*<div style="padding-left:20px;width:160px;"></div>*@
+        @*<div style="padding-left:20px;width:160px;display:none">@Html.TextBoxFor(model=>model.sales_id, new { @class = "form-control", @id="invoice_no" })
+    </div> *@     @*<div style="padding-left:20px;">*@
+      <table style="width:98%;border:0px;">
+        <tr>
+          <td style="width:50px;">PO # :</td>
+          <td style="width:150px;">&nbsp;</td>
+          <td style="width:55px;">Sales Rep: </td>
+          <td style="width:150px;text-align:left;">@Html.DisplayFor(model=>model.rep_name) </td>
+          @*<td >Date:</td>
+          <td >@DateTime.Parse(Html.DisplayFor(model=>model.sale_date).ToString()).ToShortDateString()</td>*@
+          <td style="width:80px;">Payment Terms: </td>
+          <td style="width:150px;text-align:left;">@Html.DisplayFor(model=>model.sale_type)</td>
+        </tr>
+      </table>
+   @* </div>*@</td>
+  </tr>
+    <tr>
+        
+         <td colspan="2" style="width:60%;"><div style="text-align:center;"></div></td>
+         <td>&nbsp;</td>
+         <td colspan="2">&nbsp;</td>
+    </tr>
+  <tr>
+    <td colspan="5" style="padding-left:20px;padding-bottom:30px;">
+        <table style="width:95%;">
+    <tr>
+        <th style="background:#C4C4C4;text-align:left;padding-left:10px;">
+            @Html.DisplayName("Description")
+        </th>
+        <th style="background:#C4C4C4;text-align:center;">
+            @Html.DisplayName("Qty")
+        </th>
+        <th style="background:#C4C4C4;text-align:center;">
+            @Html.DisplayName("UnitPrice")
+        </th>
+         <th style="background:#C4C4C4;text-align:center;">
+            @Html.DisplayName("Discount")
+        </th>
+        <th style="background:#C4C4C4;text-align:center;">
+            @Html.DisplayName("Amount")
+        </th>
+       
+    </tr>
+
+@foreach (var item in Model.SaleItemDetails) {
+    <tr>
+        
+        <td style="padding-left:10px;">
+            @Html.DisplayFor(model=>item.item_name)
+              
+        </td>
+        <td style="text-align:center;">
+            @Html.DisplayFor(model=>item.qty_issued)
+        </td>
+        <td style="text-align:center;">
+            @Html.DisplayFor(model=>item.unit_price)
+        </td>
+         <td style="text-align:center;">
+            @Html.DisplayFor(model=>item.discount)
+        </td>
+         <td style="text-align:center;">
+            @Html.DisplayFor(model=>item.total)
+        </td>
+     
+    </tr>
+
+}
+@*<tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td style="text-align:center;font:bolder;">SubTotal:</td>
+    <td style="text-align:center;font:bolder;">@ViewBag.FullTotal</td>
+</tr>*@
+</table></td>
+  </tr>
+    <tr >
+      <td colspan="4" style="padding-left:20px;width:10px;"><table style="width:95%;">
+
+
+    <tr>
+        
+        <td style="width:10px;color:#fda914;">
+            Remarks:</td>
+        <td style="text-align:center;">
+            <div >@Html.DisplayFor(model=>model.remarks)</div></td>
+        <td></td>
+        <td style="text-align:right;color:#fda914;">
+            SubTotal</td>
+         <td style="text-align:center;">
+          @ViewBag.FullTotal
+        </td>
+     
+    </tr>
+ <tr>
+        
+        <td style="width:10px;">
+            </td>
+        <td style="text-align:center;">
+            <div ></div></td>
+      <td></td>
+        <td style="text-align:right;color:#fda914;">
+            Tax:</td>
+         <td style="text-align:center;">
+           @Html.DisplayFor(model=>model.tax)
+        </td>
+     
+    </tr>
+          <tr>
+        
+        <td style="width:10px;">
+            </td>
+        <td style="text-align:center;">
+            <div ></div></td>
+               <td></td>
+        <td style="text-align:right;color:#fda914;">
+            Invoice Total:</td>
+         <td style="text-align:center;">
+          @Html.DisplayFor(model=>model.invoice_amount)
+        </td>
+     
+    </tr>
+          <tr>
+        
+        <td style="width:10px;">
+            </td>
+        <td style="text-align:center;">
+            <div ></div></td>
+               <td></td>
+        <td style="text-align:right;color:#fda914;">
+            Paid Amount:</td>
+         <td style="text-align:center;">
+              @Html.DisplayFor(model=>model.paid_amount)
+        </td>
+     
+    </tr>
+          <tr>
+        
+        <td style="width:10px;">
+            </td>
+        <td style="text-align:center;">
+            <div ></div></td>
+               <td style="width:260px;"></td>
+        <td style="text-align:right;color:#fda914;">
+            Balance Amount:</td>
+         <td style="text-align:center;">
+               @Html.DisplayFor(model=>model.balance)
+        </td>
+     
+    </tr>
+
+
+</table></td>
+    </tr>
+</table>
+           </div>
+</div>
+        <hr class="divider"  />
+                
+    <div><a href="javascript:PrintDivContent('contentdiv');" class="btn btn-success">Print Invoice</a>
+                 <input type="button" id="cmd" value="Export to PDF" class="btn btn-primary"/>
+    </div>
+              @*   @using (Html.BeginForm("Export", "ItemSale", FormMethod.Post))
+    {
+        <input type="hidden" name="GridHtml"/>
+        <input type="submit" id="btnSubmit" value="Export" class="btn btn-primary"/>
+        
+    }*@
+                 
+        </div>
+    
+                 </div>
+              
+            </form>
+      </div>
+     </div>
+    </div>
+    </div>
+   </div>
+  </section>
+<script src="~/Scripts/jquery-3.0.0.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.22/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+<script type="text/javascript">
+    function PrintDivContent(divId) {
+        var printContent = document.getElementById(divId);
+        var WinPrint = window.open('', '', 'left=0,top=0,toolbar=0,status=0');
+        WinPrint.document.write(printContent.innerHTML);
+        WinPrint.document.close();
+        WinPrint.focus();
+        WinPrint.print();
+    }
+
+    $('#cmd').click(function () {
+        html2canvas($('#contentdiv')[0], {
+            onrendered: function (canvas) {
+                var data = canvas.toDataURL();
+                var docDefinition = {
+                    content: [{
+                        image: data,
+                        width: 500
+                    }]
+                };
+                pdfMake.createPdf(docDefinition).download("Invoice.pdf");
+            }
+        });
+    });
+    //var doc = new jsPDF();
+    //var specialElementHandlers = {
+    //    '#editor': function (element, renderer) {
+    //        return true;
+    //    }
+    //};
+    //$('#cmd').click(function () {
+    //    alert('nij');
+    //    doc.fromHTML($('#contentdiv').html(), 15, 15, {
+    //        'width': 170,
+    //        'elementHandlers': specialElementHandlers
+    //    });
+    //    doc.save('Invoice.pdf');
+    //});
+    //$(document).ready(function () {
+    //    $('#pdf').click(function () {
+    //    //validation of order
+    //     alert('nisha');
+    //    // alert(orderItems.length);
+             
+    //    //Save if valid
+    //   // if (isAllValid) {
+    //     $("input[name='content']").val($("#contentdiv").html());
+
+    //        $(this).val('Please wait...');
+
+    //        $.ajax({
+    //            url: '/ItemSale/Export',
+    //            type: "POST",
+    //            data: { GridHtml: $("#content").val() },
+    //            dataType: "JSON",
+    //            contentType: "application/json",
+    //            success: function (d) {
+    //                //check is successfully save to database 
+    //                if (d.status == true) {
+    //                    //will send status from server side
+    //                    alert('Successfully done.');
+    //                    //clear form
+                       
+
+    //                    // document.open("~/ItemSale/ViewInvoice.cshtml");
+    //                }
+    //                else {
+    //                    alert('error occured.');
+    //                }
+    //               // $('#submit').val('Save');
+    //            },
+    //            error: function () {
+    //                alert('Error. Please try again.');
+    //               // $('#submit').val('Save');
+    //            }
+    //        });
+    //   // }
+
+    //});
+    //});
+</script>

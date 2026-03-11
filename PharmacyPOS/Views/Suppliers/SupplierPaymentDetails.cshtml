@@ -1,0 +1,542 @@
+﻿@model PharmacyPOS.Models.SupplierPayment
+@{
+    ViewBag.Title = "SupplierPaymentDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+
+    .lblfcolor {
+        color: GrayText;
+        /*font-size:medium;*/
+    }
+</style>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <section class="content" style="padding-top: 10px;">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-default" style="padding-top: 0px;">
+                    <div class="panel-heading">
+                        <h4 class="box-title">Supplier Payment Details</h4>
+                    </div>
+
+                    <div class="panel-body">
+                        <div class="panel-group">
+
+                            <form role="form">
+                                <div class="box-body">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-md-8" style="padding-left: 30px;">
+                                                <h4 class="box-title" style="height: 1px; font-weight: bold; color: darkgray">Payment Details</h4>
+                                            </div>
+
+                                        </div>
+                                        <hr class="divider" />
+
+                                        <div class="form-group" style="padding-left: 50px;">
+
+                                            <div class="row">
+                                                <div class="col-xs-4 col-md-2" style="text-align: right;">
+                                                    @Html.LabelFor(model => model.vendor_id, "Supplier :", new { @class = "lblfcolor" })
+                                                </div>
+                                                <div class="col-xs-2 col-md-3">
+                                                    @Html.DropDownList("vendor_id", ViewData["category_id"] as SelectList, "--Select Vendor--", new { @class = "form-control", @id = "vendor_id" })
+                                                    @Html.ValidationMessageFor(model => model.vendor_id, null, new { @class = "text-danger" })
+                                                    @* @Html.Hidden("rep_id", model => model.tblSalesDetail.rep_id, new {@class = "form-control",@id="rep_id" })*@
+                                                </div>
+                                                <div class="col-xs-6 col-md-2" style="text-align: right;">
+                                                    @Html.LabelFor(model => model.invoice_id, "Invoiced No :", new { @class = "lblfcolor" })
+
+                                                </div>
+                                                <div class="col-xs-2 col-md-3">
+                                                    @*@Html.TextBoxFor(model => model.invoice_id, new { @class = "form-control", @id = "invoice_id" })*@
+                                                    @Html.DropDownList("invoice_id", new SelectList(string.Empty, "Value", "Text"), "Please select", new { @class = "form-control", @id = "invoice_id" })
+
+                                                    @Html.ValidationMessageFor(model => model.invoice_id, null, new { @class = "text-danger" })
+                                                    @Html.HiddenFor(model => model.spid, new { @class = "form-control", @id = "spid" })
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                      
+                                  
+                                        <div class="form-group" style="padding-left: 50px;">
+
+                                            <div class="row">
+                                                <div class="col-xs-4 col-md-2" style="text-align: right;">
+                                                    @Html.LabelFor(model => model.balance_amount,"Total Due Amount:", new {@class="lblfcolor" })
+                                                </div>
+                                                <div class="col-xs-2 col-md-3">
+                                                 
+                                                    @Html.TextBox("balance_amount", null, new { @class = "form-control", @id = "due_amount" })
+                                                </div>
+                                                <div class="col-xs-6 col-md-2" style="text-align: right;">
+                                                    @Html.LabelFor(model => model.invoice_amount, "Invoice Amount :", new { @class = "lblfcolor" })
+                                                </div>
+                                                <div class="col-xs-2 col-md-3">
+                                                 
+                                                    @Html.TextBox("invoice_amount", null, new { @class = "form-control", @id = "invoice_amount" })
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group" style="padding-left: 50px;">
+
+                                            <div class="row">
+                                                <div class="col-xs-4 col-md-2" style="text-align: right;">
+                                                   
+                                            </div>
+
+                                        </div>
+                                
+                                            <div class="row">
+
+                                                <div class="col-md-1" style="width: 120px;">@Html.Label("Payment Type:", new { @class = "lblfcolor" })</div>
+                                                <div class="col-md-1" id="chbankdiv" style="width: 100px; display: none;">@Html.Label("Bank:", new { @class = "lblfcolor" })</div>
+                                                <div class="col-md-1" id="chnodiv" style="width: 120px; display: none;">@Html.Label("Cheque No:", new { @class = "lblfcolor" })</div>
+                                                <div class="col-md-1" id="chdatediv" style="width: 120px; display: none;">@Html.Label("Cheque Due Date:", new { @class = "lblfcolor" })</div>
+                                                <div class="col-md-1" style="width: 100px;">@Html.Label("Amount:", new { @class = "lblfcolor" })</div>
+                                                <div class="col-md-1" style="width: 120px;">@Html.Label("Remarks:", new { @class = "lblfcolor" })</div>
+                                                <div class="col-md-1" style="width: 100px;">@Html.Label("Reference #", new { @class = "lblfcolor" })</div>
+                                                <div class="col-md-1"></div>
+                                            </div>
+                                            <div class="row">
+
+                                                <div class="col-md-1" id="ptypediv" style="width: 121px; display: block; padding-left: 2px; padding-right: 4px;">
+                                                    @Html.DropDownList("payment_type", new List<SelectListItem> { new SelectListItem { Text = "Cash", Value = "Cash" }, new SelectListItem { Text = "Cheque", Value = "Cheque" } }, new { @class = "form-control", @id = "pay_method" })
+
+                                                </div>
+                                                <div class="col-md-1" id="cheqbankdiv" style="width: 100px; display: none; border-color: red; padding-left: 2px; padding-right: 4px;">
+                                                    @Html.TextBox("bank_name", null, new { @class = "form-control", @id = "bank_name" })
+
+                                                </div>
+
+                                                <div class="col-md-1" id="cheqnodiv" style="width: 120px; display: none; border-color: blue; padding-left: 2px; padding-right: 4px;">
+                                                    @Html.TextBox("cheque_no", null, new { @class = "form-control", @id = "cheque_no" })
+
+                                                </div>
+
+
+                                                <div class="col-md-1" id="cheqdatediv" style="width: 120px; display: none; padding-left: 2px; padding-right: 4px;">
+                                                    @Html.TextBox("chequedue_date", null, new { @class = "form-control datepicker", @id = "chequedue_date" })
+
+                                                </div>
+                                                <div class="col-md-1" style="width: 100px; padding-left: 2px; padding-right: 4px;">
+                                                    @Html.TextBox("amount", null, new { @class = "form-control", @id = "amount" })
+                                                    @Html.Hidden("dbalance", null, new { @class = "form-control", @id = "dbalance" })
+                                                </div>
+
+                                                <div class="col-md-1" style="width: 120px; padding-left: 2px; padding-right: 4px;">
+                                                    @Html.TextBox("remarks", null, new { @class = "form-control", @id = "premarks" })
+                                                </div>
+                                                <div class="col-md-1" style="width: 100px; padding-left: 2px; padding-right: 4px;">
+                                                    @Html.TextBox("referanceno", null, new { @class = "form-control", @id = "referanceno" })
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <input type="button" id="addpayment" value="Add New Payment" class="btn btn-primary" />
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="box-footer">
+                                            <p style="padding-left: 200px;">
+                                                @*<input type="submit" value="Create" class="btn btn-primary" />*@
+                                                <a href="#">@Html.ActionLink("  Back   ", "GetSalesInvoices", "ItemSale", null, new { @class = "btn btn-success " })</a>
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+           
+            ///////////////////////////
+            $(function () {
+                $("#chequedue_date").datepicker({
+                    dateFormat: 'mm-dd-yy'
+                });
+            });
+
+            //////////////////////////////////////////////////////
+
+            
+            $(document).ready(function () {
+
+            //Dropdownlist Selectedchange event
+            $("#vendor_id").change(function () {
+                $("#invoice_id").empty();
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetDueInvoices")', // we are calling json method
+
+                    dataType: 'json',
+
+                    data: { id: $("#vendor_id").val() },
+                 
+
+                    success: function (states) {
+                       
+
+                        $.each(states, function (i, state) {
+                            $("#invoice_id").append('<option value="' + state.Value + '">' +
+                                 state.Text + '</option>');
+                         
+
+                        });
+                    },
+                    error: function (ex) {
+                        alert('Failed to retrieve states.' + ex);
+                    }
+                });
+                return false;
+            })
+            });
+            ///////////////////////////////////////////////////////////////
+             $(document).ready(function () {
+
+            //Dropdownlist Selectedchange event
+            $("#invoice_id").change(function () {
+                //$("#invoice_no").empty();
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetInvoiceDtls")', // we are calling json method
+
+                    dataType: 'json',
+
+                    data: {
+                        id: $("#invoice_id").val(),
+                        supid:$("#vendor_id").val()
+                    },
+                   
+
+                    success: function (states) {
+                                            
+                        $("#invoice_amount").val(states.tot);
+                        //alert(states.tot);
+                        if (states.tdue > 0) {
+                            $("#due_amount").val(states.tdue);
+                        }
+                        else {
+                            $("#due_amount").val('0');
+                        }
+                        $("#spid").val(states.spid);
+                       
+                    },
+                    error: function (ex) {
+                        alert('Failed to retrieve states.' + ex);
+                    }
+                });
+                return false;
+            })
+        });
+            ///////////////////////////////////////////////////////////////
+            $(function () {
+                $("#pay_method").on("change", function (e) {
+                    var ddlvalue = $(this).val();
+                    if (ddlvalue == 'cash') {
+                       
+                        $("#chnodiv").css("display", "none");
+                        $("#chbankdiv").css("display", "none");
+                        $("#chdatediv").css("display", "none");
+                        $("#cheqnodiv").css("display", "none");
+                        $("#cheqbankdiv").css("display", "none");
+                        $("#cheqdate").css("display", "none");
+                    }
+                    else if (ddlvalue == 'Cheque') {
+                       
+                        $("#chnodiv").css("display", "block");
+                        $("#chbankdiv").css("display", "block");
+                        $("#chdatediv").css("display", "block");
+                        $("#cheqnodiv").css("display", "block");
+                        $("#cheqbankdiv").css("display", "block");
+                        $("#cheqdatediv").css("display", "block");
+                    }
+                    else {
+                      
+                        $("#cheqnodiv").css("display", "none");
+                        $("#cheqbankdiv").css("display", "none");
+                        $("#cheqdatediv").css("display", "none");
+                        $("#chnodiv").css("display", "none");
+                        $("#chbankdiv").css("display", "none");
+                        $("#chdatediv").css("display", "none");
+                    }
+                });
+            });
+            //////////////////////////////////////////////////////////////
+            var paymentItems = [];
+            var pctot = 0;
+            //var ino = '';
+            if (typeof counter == 'undefined') {
+                counter = 0;
+            }
+
+            //Add button click function
+            $('#addpayment').click(function () {
+                var isValidItem = true;
+                counter++;
+
+                if ($('#pay_method').val().trim() == '') {
+                    // isValidItem = false;
+                    $('#pay_method').siblings('span.error').css('visibility', 'visible');
+                }
+                else {
+                    $('#pay_method').siblings('span.error').css('visibility', 'hidden');
+                    // iname = $('#Item_name').val();
+                    // alert($('#Item_name').val());
+                }
+
+                if ($('#cheque_no').val().trim() == '') {
+                    // isValidItem = false;
+                    $('#cheque_no').siblings('span.error').css('visibility', 'visible');
+                }
+                else {
+                    $('#cheque_no').siblings('span.error').css('visibility', 'hidden');
+                    // iname = $('#Item_name').val();
+                    // alert($('#Item_name').val());
+                }
+
+                if ($('#bank_name').val().trim() == '') {
+                    // isValidItem = false;
+                    $('#bank_name').siblings('span.error').css('visibility', 'visible');
+                }
+                else {
+                    $('#bank_name').siblings('span.error').css('visibility', 'hidden');
+                    // iname = $('#Item_name').val();
+                    // alert($('#Item_name').val());
+                }
+
+                if ($('#chequedue_date').val().trim() == '') {
+                    // isValidItem = false;
+                    $('#chequedue_date').siblings('span.error').css('visibility', 'visible');
+                }
+                else {
+                    $('#chequedue_date').siblings('span.error').css('visibility', 'hidden');
+                    // iname = $('#Item_name').val();
+                    // alert($('#Item_name').val());
+                }
+
+                if (!($('#amount').val().trim() != '' && !isNaN($('#amount').val().trim()))) {
+                    isValidItem = false;
+                    $('#amount').siblings('span.error').css('visibility', 'visible');
+
+                }
+                else {
+                    //if (parseInt($('#amount').val().trim()) > parseInt($('#stock').val().trim())) {
+                    //    alert("Item Stock is not available..!!!");
+                    //    isValidItem = false;
+                    //    $('#quantity').siblings('span.error').css('visibility', 'visible');
+                    //}
+                    //else {
+                    $('#amount').siblings('span.error').css('visibility', 'hidden');
+                    //}
+                }
+
+
+                //alert(isValidItem);
+                //Add item to list if valid
+                if (isValidItem) {
+                    
+                    var ibalance = parseFloat($("#due_amount").val()) - parseFloat($('#amount').val());
+                 //  alert(ibalance);
+                    // paymentItems.push({
+                    var data = {
+                        spid: $("#spid").val().trim(),
+                        pay_method: $("#pay_method :selected").text(),
+                        invoice_amount: parseFloat($('#invoice_amount').val()),
+                        invoice_id: $("#invoice_id").val().trim(),
+                        vendor_id: $("#vendor_id").val().trim(),
+                        cheque_no: $('#cheque_no').val().trim(),
+                        bank_name: $('#bank_name').val().trim(),
+                        chequedue_date: $('#chequedue_date').val().trim(),
+                        pay_amount: parseFloat($('#amount').val()),
+                        remarks: $('#premarks').val().trim(),
+                        referance_no: $('#referanceno').val().trim(),
+                        balance_amount: ibalance,
+                    }
+                    // ptotal: (parseInt($('#quantity').val().trim()) * parseFloat($('#uprice').val().trim())) - parseFloat($('#discount').val().trim())
+                    // });
+
+                    // pctot = parseFloat(pctot) + parseFloat($('#amount').val().trim());
+                    //////////////////////////////////////////
+                    $.ajax({
+                        url: '/Suppliers/SaveInvoicePayment',
+                        type: "POST",
+                        data: JSON.stringify(data),
+                        dataType: "JSON",
+                        contentType: "application/json",
+                        success: function (d) {
+                           
+                            if (d.status == true) {
+                                
+                                alert('Successfully done.');
+                               
+                                $('#cheque_no,#bank_name,#chequedue_date,#amount,#remarks,#referanceno').val('');
+                                
+                             
+                                  window.location.href="@Url.Action("SupplierPaymentDetails", "Suppliers")";
+                                    //window.location.href = iurl;
+                                    // document.open(iurl);
+                                }
+                                else {
+                                    alert('item stock unavailable or error occured.');
+                                }
+                                $('#addpayment').val('Save');
+                            },
+                            error: function () {
+                                alert('Error. Please try again.');
+                                $('#addpayment').val('Save');
+                            }
+                        });
+
+
+
+                        
+
+                    }
+                    //populate order items
+                    //  GeneratedPaymentsTable(paymentItems);
+
+                });
+            
+
+            ///////////////////////////////////////////////
+            function GeneratedPaymentsTable(paymentItems) {
+
+                if (paymentItems.length > 0) {
+                    var gtot = 0.0;
+                    var $table = $('<table/>');
+                     $table.append('<thead><tr><th>ID</th><th>Payment Method</th><th>Cheque No</th><th>Bank</th><th>Cheque Due Date</th><th>Amount</th><th>Remarks</th><th>Referance#</th><th></th></tr></thead>');
+
+                    var $tbody = $('<tbody/>');
+                    $.each(paymentItems, function (i, val) {
+
+                        var $row = $('<tr/>');
+                       
+                        $row.append($('<td/>').html(val.id));
+                        //  $row.append($('<td/>').html(val.ItemBrand));
+                        //$row.append($('<td/>').html(val.ItemName));
+                        $row.append($('<td/>').html(val.pay_method));
+                        $row.append($('<td/>').html(val.cheque_no));
+                        $row.append($('<td/>').html(val.bank_name));
+                        $row.append($('<td/>').html(val.chequedue_date));
+                        $row.append($('<td/>').html(val.pay_amount));
+                        $row.append($('<td/>').html(val.remarks));
+                        $row.append($('<td/>').html(val.referance_no));
+                        // $row.append($('<td/>').html('<a href="#" id="delete" itemno='+val.item_no+'>delete</a>'));
+                        $row.append($('<td/>').html('<input type="button" class="pdelete" id=' + val.id + ' value="Delete" />'));
+                        gtot = gtot + parseFloat(val.pay_amount);
+                        $tbody.append($row);
+                    });
+
+
+
+                    var $lrow = $('<tr/>');
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html('Grand Total'));
+                    $lrow.append($('<td/>').html(gtot));
+                    $lrow.append($('<td/>').html(' '));
+                    $tbody.append($lrow);
+                    $table.append($tbody);
+                    $('#pItems').html($table);
+                    $('#invamt').val($('#totinvamt').val());
+                    $('#payamount').val(gtot);
+                    $('#pbalance').val(parseFloat($('#totinvamt').val().trim()) - parseFloat(gtot));
+                    $('#payment').val(gtot);
+                    //$("#item_category").val("");
+                    ////$("#item_type").val("");
+                    //$("#Brand").val("");
+                    $('#cheque_no,#bank_name,#chequedue_date,#amount,#remarks,#referanceno').val('');
+                    $("#cheque_no").val("");
+                    $("#bank_name").val("");
+                    $("#chequedue_date").val("");
+                    $("#amount").val("");
+                    $("#remarks").val("");
+                    $("#referanceno").val("");
+                    // $("#invtot").val(gtot);
+                    ino = "";
+                    iname = "";
+                } else {
+                    $('#paymentItems').empty();
+
+                }
+
+
+                $('.pdelete').click(function (e) {
+
+                    var ino = $(this).attr('id');
+                    //function removeFromArray() {
+                   // alert('t' + ino);
+
+                    $.each(paymentItems, function (i, val) {
+
+                        if (val.id == ino) {
+
+                            var idx = paymentItems.indexOf(val);
+                            paymentItems.splice(idx, 1);
+
+                        }
+
+                    });
+
+                    GeneratedPaymentsTable(paymentItems);
+                    // }
+                    return false;
+                });
+
+
+            }
+            ////////////////////////////////////
+        });
+
+    </script>
+}
+

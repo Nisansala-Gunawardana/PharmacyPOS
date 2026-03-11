@@ -1,0 +1,134 @@
+﻿@model PharmacyPOS.Models.SaleReportData
+@{
+    ViewBag.Title = "SalesReport";
+}
+
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+
+</style>
+ @Scripts.Render("~/bundles/jquery")
+      @Scripts.Render("~/bundles/jqueryui")
+<script type="text/javascript">
+    $(function () {
+        $('#fromdate').datepicker({
+            dateFormat: 'mm-dd-yy'
+        });
+    });
+
+    $(function () {
+        $('#todate').datepicker({
+            dateFormat: 'mm-dd-yy'
+        });
+    });
+
+    $(function () {
+        $("#typedl").on("change", function (e) {
+            var ddlvalue = $(this).val();
+            if (ddlvalue == 'DS') {
+                $("#todiv").css("display", "none");
+               
+            }
+            else if (ddlvalue == 'DP') {
+                $("#todiv").css("display", "block");
+              
+            }
+            else {
+                $("#todiv").css("display", "none");
+                
+            }
+        });
+    });
+ </script>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+  <section class="content" style="padding-top:10px;">
+   
+          <div class="row" >
+        <div class="col-md-12">
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading">
+                 <h4 class="box-title">Item</h4>
+            </div>
+    
+            <div class="panel-body" >
+             <div  class="panel-group">
+
+        <form role="form">
+            <div class="box-body">
+             <div class="container-fluid">
+         <div class="row">
+        <div class="col-xs-12 col-md-8" style="padding-left:30px;"> <h4 class="box-title" style="height:1px;font-weight:bold;color:darkgray">New Item Details</h4></div>
+       @* <div class="col-xs-6 col-md-4"> </div>*@
+        </div>
+        <hr class="divider"  />
+  <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.rtype,"Report Type:", new { @class = "lblfcolor" })</div>
+        <div class="col-md-3">  @Html.DropDownList("report_type", new SelectList(ViewBag.DDLItems, "Value", "Text"), "--- Please Choose Report Type ---", new { @id = "typedl" })
+          </div>
+        </div>
+        </div>
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.fromdate, "From Date :", new { @class = "lblfcolor" })</div>
+        <div class="col-md-3">@*<input type="text" id="fromdate" />*@
+             @Html.TextBoxFor(model => model.fromdate, new { @class = "form-control datepicker", placeholder = "Enter date here...",@id="fromdate" })
+          </div>
+            <div id="todiv" style="display:none;">
+                 <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.todate,"To Date :", new { @class = "lblfcolor" })</div>
+        <div class="col-md-3"> @*<input type="text" id="todate" />*@
+             @Html.TextBoxFor(model => model.todate, new { @class = "form-control datepicker", placeholder = "Enter date here...",@id="todate" })
+         
+            </div>
+        </div>
+        </div>
+            <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.catergory,"Catergory:", new { @class = "lblfcolor" })</div>
+        <div class="col-md-3">@Html.DropDownList("cate",new SelectList(ViewBag.category, "Value", "Text"),"All Categories",new { @class = "form-control", @id = "category" })
+          </div>
+        </div>
+        </div>
+ </div>
+        <div class="box-footer">
+        <p style="padding-left:200px;">
+
+            <input type="submit" value="GetSalesDetails" class="btn btn-primary" />
+             @* <a href="#" > @Html.ActionLink("  Back   ", "Index", "Item", null, new {@class="btn btn-primary " })</a>*@
+     
+        </p>
+           </div>
+                 </div>
+               @* </div>*@
+            </form>
+      </div>
+     </div>
+    </div>
+    </div>
+   </div>
+  </section>
+}

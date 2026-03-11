@@ -1,0 +1,112 @@
+﻿@model IEnumerable<PharmacyPOS.tbLocation>
+
+@{
+    ViewBag.Title = "Locations";
+}
+
+@*<h2>Locations</h2>*@
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+
+</style>
+
+ 
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+        <div class="col-md-12" >
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading " >
+                 <h4 class="box-title pull-left hidden-xs">Manage Locations</h4>
+                <div align="right" >
+     @*<a href="#">*@ @Html.ActionLink(" ", "Create", "Location", null, new { @class="addlink"})@*</a>*@ 
+   @* <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30"  /></a>
+ *@
+            </div>
+    </div>
+            <div class="panel-body" >
+                <div class="panel-group">
+                    Manage all location details in your organization.
+                </div>
+                <div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                        @using (Html.BeginForm("Search", "Branch", FormMethod.Get))
+                        {
+                            <b>Search by:</b>@Html.TextBox("search");<input type="submit" value="Search" />
+                        }
+        </div>
+                </div>
+             <div  class="panel-group">
+<table class="table table-hover">
+    <tr>
+       @* <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.locationID)
+        </th>*@
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Location")
+        </th>
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Address")
+        </th>
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Number of Users")
+        </th>
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Number of Registeres")
+        </th>
+        <th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Status")
+        </th>
+        <th style="background:#1c4966; color: #fcfafa;"></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.locationID)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.location)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.address)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.nousersstoreaccress)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.noofregisters)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.lstatus)
+        </td>
+        <td>
+            @Html.ActionLink(" ", "Edit", new {  id=item.locationID },new {@class= "glyphicon glyphicon-edit",title="Edit" }) |
+            @Html.ActionLink(" ", "Details", new { id=item.locationID },new {@class= "glyphicon glyphicon-list-alt",title="View" }) |
+            @Html.ActionLink(" ", "Delete", new { id=item.locationID },new {@class= "glyphicon glyphicon-trash",title="Delete" })
+        </td>
+    </tr>
+}
+
+</table>
+                  </div>
+                </div>
+              </div>
+            </div>
+    </div>

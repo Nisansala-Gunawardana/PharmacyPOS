@@ -1,0 +1,138 @@
+﻿@*@model IEnumerable<Bar.GRN_MainDetails>*@
+@model PagedList.IPagedList<PharmacyPOS.GRN_MainDetails>
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "GetGRNs";
+}
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+
+</style>
+
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+        <div class="col-md-12" >
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading " >
+                 <h4 class="box-title pull-left hidden-xs">GRN Details </h4>
+                 <div align="right">
+                     @*<a href="#">*@ @Html.ActionLink(" ", "GRNDetails", "Stock", null, new { @class = "addlink" })@*</a>*@
+                     @* <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30"  /></a>
+                     *@ 
+                     <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30" /></a>
+
+                 </div>
+    </div>
+            <div class="panel-body">
+                <div class="panel-group">
+                    All GRN details in your organization.
+                </div>
+                <div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                        @*@using (Html.BeginForm("SearchStock", "Stock", FormMethod.Get))
+                {
+                    <b>Search by:</b>@Html.DropDownList("item_brand",ViewData["brand"] as SelectList,"--Select Brand--",new { @class = "form-control", @id = "item_brand",style = "width:150px", });@Html.TextBox("search");<input type="submit" value="Search" />*@
+                        @using (Html.BeginForm("GetGRNs", "Stock", FormMethod.Get, new { @class = "navbar-form navbar-left" }))
+                        {
+                            <div class="form-group">
+                                <input type="text" name="search" value="@ViewBag.search" class="form-control" placeholder="search" id="search" />
+                                @*@Html.TextBox("Item_name", null, new { @class = "form-control", @id = "Item_name" })*@
+                            </div>
+                            <button type="submit" value="Search" class="btn btn-success">Search</button>
+                        }
+                    </div>
+                </div>
+                <div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                        @using (Html.BeginForm("Search", "Branch", FormMethod.Get))
+                        {
+                            <b>Search by:</b>@Html.TextBox("search");<input type="submit" value="Search" />
+                        }
+                    </div>
+                </div>
+                <div class="panel-group">
+                    <table class="table table-hover">
+                        <tr>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("GRN No")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Supplier")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Invoice No")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+
+                                @Html.DisplayName("GRN Date")
+                            </th>
+                            @* <th style="background:#6cc1fc">
+                        @Html.DisplayName(model => model.store_id)
+                    </th>*@
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Good Received Date")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Payment Status")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;"></th>
+                        </tr>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.grn_no)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Vendor.vendor_name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.invoice_no)
+                                </td>
+                                <td>
+                                    @DateTime.Parse(Html.DisplayFor(modelItem => item.grn_date).ToString()).ToString("dd/MM/yyyy")
+                                    @* @Html.DisplayFor(modelItem => item.grn_date) *@
+                                </td>
+                                <td>
+                                    @DateTime.Parse(Html.DisplayFor(modelItem => item.goodreceived_date).ToString()).ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @*  @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |*@
+                                    @Html.ActionLink(" ", "ViewGRN", new { grnno = item.grn_no }, new { @class = "glyphicon glyphicon-list-alt", title = "View" }) |
+                                    @*@Html.ActionLink("Supplier", "SupplierPaymentDetails", new { invoice_no = item.invoice_no }, new { @class = "glyphicon glyphicon-list-alt", title = "Payments" })*@
+                                </td>
+                            </tr>
+                        }
+
+                    </table>
+                    <br />
+                    <div id="paging" style="text-align:center">
+                        Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)
+                        of @Model.PageCount
+                        @Html.PagedListPager(Model, page => Url.Action("GetGRNs", new { page }))
+                    </div>
+                </div>
+            </div>
+              </div>
+            </div>
+    </div>

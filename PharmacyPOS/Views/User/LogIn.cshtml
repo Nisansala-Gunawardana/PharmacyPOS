@@ -1,0 +1,85 @@
+﻿@model PharmacyPOS.Models.UserModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "";
+}
+
+
+ <!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login </title>
+
+    <!-- Bootstrap -->
+          <link href="~/Content/Site.css" rel="stylesheet">
+      <link href="~/Content/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+   
+   
+  </head>
+  <body class="login-img3-body">
+      @using (Html.BeginForm())
+      {
+
+          <div class="container">
+              <p><br /></p>
+              <div class="row">
+                  <div class="col-md-8"></div>
+                  <div class="col-md-4">
+
+                      <div class="panel panel-default">
+                          <div class="panel-body">
+                              <div class="page-header">
+                                  <h3>Login Area</h3>
+                              </div>
+                              <form>
+                                  @Html.ValidationSummary(true, "Login Faild.Check your login details", new { @class = "text-danger" })
+                                  <div class="form-group" style="font-size:medium;">
+
+                                      @Html.LabelFor(u => u.username, new { @class = "login-label" })
+                                      @Html.ValidationMessageFor(u => u.username, null, new { @class = "text-danger" })
+                                      <div class="input-group">
+                                          <span class="input-group-addon" id="basic-addon1"><span class="glyphicon glyphicon-user"></span></span>
+
+                                          @Html.TextBoxFor(u => u.username, new { @class = "form-control" })
+                                      </div>
+                                  </div>
+                                  <div class="form-group" style="font-size:medium;">
+
+
+                                      @Html.LabelFor(u => u.password, new { @class = "exampleInputPassword1" })
+                                      @Html.ValidationMessageFor(u => u.password, null, new { @class = "text-danger" })
+                                      <div class="input-group">
+                                          <span class="input-group-addon" id="basic-addon2"><span class="glyphicon glyphicon-star"></span></span>
+
+                                          @Html.PasswordFor(u => u.password, new { @class = "form-control" })
+                                      </div>
+                                  </div>
+
+                                  <hr />
+                                  @*<button type="button" class="btn btn-success"><span class="glyphicon glyphicon-arrow-left"></span> Back</button>*@
+                                  <button type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-lock"></span> Login</button>
+                                  @*  <a href="#" > @Html.ActionLink("  Register   ", "Registration", "User", null, new {@class="btn btn-primary " })</a>*@
+                                  <p><br /></p>
+                              </form>
+                          </div>
+                      </div>
+                  </div>
+                
+              </div>
+          </div>
+      }
+         
+          <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+      <script src="~/Content/plugins/jQuery/jQuery-2.1.4.min.js"></script>
+      <script src="~/Content/bootstrap/js/bootstrap.min.js"></script>
+        
+      </body>
+</html>
+    
+    
+
+

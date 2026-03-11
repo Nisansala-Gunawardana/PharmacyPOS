@@ -1,0 +1,330 @@
+﻿@model List<PharmacyPOS.tbCustomer>
+@using PagedList.Mvc;
+@{
+    ViewBag.Title = "Index";
+    var grid = new WebGrid(canPage: true, rowsPerPage: 10);
+    grid.Bind(source: Model, rowCount: ViewBag.TotalRows, autoSortAndPage: false);
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+    
+    .mainpanel  
+    {  
+        margin-left: 230px;  
+        min-height: 636px;  
+        padding: 20px;  
+        padding-top: 20px;  
+        padding-right: 20px;  
+        padding-bottom: 20px;  
+        padding-left: 20px;  
+    }  
+      
+    .info th   
+    {  
+        background: #1c4966 !important;  
+        /* #A2B9D1*/
+    }  
+      
+    .info th a   
+    {  
+        color: #fcfafa;  
+        font-weight: normal;  
+    }
+
+   
+    #pager a {
+        background:#1c4966;
+    color: #fcfafa;
+    text-decoration: none;
+}
+#pager a:hover {
+    background:green;
+    color:  #fcfafa;
+    text-decoration: underline;
+}
+</style>
+
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+        <div class="col-md-12" >
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading " >
+                 <h4 class="box-title pull-left hidden-xs">Manage Suppliers</h4>
+                <div align="right" >
+     @*<a href="#">*@ @Html.ActionLink(" ", "Create", "Customer", null, new { @class="addlink"})@*</a>*@ 
+    <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30"  /></a>
+ 
+            </div>
+    </div>
+            <div class="panel-body" >
+                <div class="panel-group">
+                    Manage all Customer details in your organization.
+                </div>
+                <div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                      
+                         @using (Html.BeginForm("Index", "Customer", FormMethod.Get, new { @class = "navbar-form navbar-left" }))
+                    {
+                        <div class="form-group">
+                            <input type="text" name="search" value="@ViewBag.search" class="form-control" placeholder="search" />
+                        </div>
+                        <button type="submit" value="Search" class="btn btn-success">Search</button>
+                    }
+        </div>
+                </div>
+ @*            <div  class="panel-group">
+<table class="table table-hover">
+    <tr>*@
+       @* <th  style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.vendor_id)
+        </th>
+        <th  style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.category_id)
+        </th>
+        <th  style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.item_no)
+        </th>
+        <th  style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.item_type)
+        </th>*@
+@*          <th  style="background:#6cc1fc">
+            @Html.DisplayName("Customer ID")
+        </th>
+        <th  style="background:#6cc1fc">
+            @Html.DisplayName("Customer Name")
+        </th>
+      
+        <th  style="background:#6cc1fc">
+            @Html.DisplayName("Address")
+        </th>
+        <th  style="background:#6cc1fc">
+            @Html.DisplayName("TelePhone")
+        </th>*@
+       @* <th  style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.mobile)
+        </th>*@
+      @*  <th  style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.fax)
+        </th>*@
+  @*      <th  style="background:#6cc1fc">
+            @Html.DisplayName("E-Mail")
+        </th>*@
+       @* <th  style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.vat_regno)
+        </th>*@
+       @* <th  style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.description)
+        </th>
+        <th  style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.v_status)
+        </th>*@
+@*        <th  style="background:#6cc1fc"></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>*@
+        @*<td>
+            @Html.DisplayFor(modelItem => item.vendor_id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.category_id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.item_no)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.item_type)
+        </td>*@
+     @*   <td>
+            @Html.DisplayFor(modelItem => item.cust_id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Cusname)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Cusaddress)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Cusmobile)
+        </td>*@
+       @* <td>
+            @Html.DisplayFor(modelItem => item.mobile)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.fax)
+        </td>*@
+        @*<td>
+            @Html.DisplayFor(modelItem => item.Cusemail)
+        </td>*@
+      @*  <td>
+            @Html.DisplayFor(modelItem => item.vat_regno)
+        </td>*@
+       @* <td>
+            @Html.DisplayFor(modelItem => item.description)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.v_status)
+        </td>*@
+      @*  <td>
+            @Html.ActionLink("Edit", "Edit", new {  id=item.cust_id}) |
+            @Html.ActionLink("Details", "Details", new { id=item.cust_id })*@@* |*@
+          @*  @Html.ActionLink("Delete", "Delete", new { id=item.cust_id})*@
+@*        </td>
+    </tr>
+}*@
+
+@*</table>
+                  </div>*@
+                 <div  class="panel-group">
+                  @grid.GetHtml(
+                  htmlAttributes: new { id = "customergrid" },
+                tableStyle: "table table-responsive table-bordered",
+                headerStyle: "info",
+                 rowStyle: "gridrow", 
+                 footerStyle: "table-pager",
+                columns: grid.Columns(
+                    grid.Column(columnName:"cust_id", header: "Customer ID"),
+                    grid.Column(columnName:"Cusname", header: "Customer Name"),
+                    grid.Column(columnName: "Cusaddress", header: "Address"),
+                  //  grid.Column(columnName: "sale_date", header: "Sale Date",format: item => ((item.sale_date == null) ? "" : item.sale_date.ToString("MM/dd/yyyy"))),
+                    grid.Column(columnName:"Cusmobile", header: "TelePhone"),
+                    grid.Column(columnName:"Cusemail", header: "E-Mail"),
+                   // grid.Column(columnName:"", header: "",format: @item =>Html.ActionLink("Edit", "Edit", new { id = item.cust_id,@class = "form-control" }) | Html.ActionLink("Details", "Details", new { id = item.cust_id,@class = "form-control" })) 
+                 grid.Column(columnName:"", header: "", format: (item) => new HtmlString( Html.ActionLink(" ", "Edit", new { id = item.cust_id },new {@class= "glyphicon glyphicon-edit",title="Edit" } ).ToString() +" | " + Html.ActionLink(" ", "Details", new { id = item.cust_id},new {@class= "glyphicon glyphicon-list-alt",title="View" } ) .ToString()))
+     //)
+                   )
+            )
+                 <div class="row">
+                     <div class="col-sm-6" id="pager">
+
+                         @*@grid.PagerList(mode: WebGridPagerModes.All, paginationStyle: "pagination pagination-small pagination-right")*@
+                         @grid.Pager(mode: WebGridPagerModes.All)
+                     </div>
+            </div>
+ 
+            @Html.Hidden("dir", grid.SortDirection)
+            @Html.Hidden("col", grid.SortColumn)
+
+                  
+
+            </div>
+                </div>
+              </div>
+            </div>
+    </div>
+
+
+
+@*<table>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.cust_id)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.rep_id)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Cusname)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Cusaddress)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Custelephone)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Cusmobile)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Cusemail)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.regDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ByNIC)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ByCompanyReg)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CusRef)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreateUserId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Isactive)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.cust_id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.rep_id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Cusname)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Cusaddress)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Custelephone)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Cusmobile)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Cusemail)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.regDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ByNIC)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ByCompanyReg)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CusRef)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CreateUserId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Isactive)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+        </td>
+    </tr>
+}
+
+</table>*@

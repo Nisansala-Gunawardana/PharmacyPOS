@@ -1,0 +1,471 @@
+﻿@model PharmacyPOS.Models.InventoryItem
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+</style>
+@*<script src="~/Scripts/jquery-1.9.1.min.js"></script>
+    <script src="~/Scripts/jquery-1.9.1.js"></script>*@
+<script type="text/javascript">
+    $(document).ready(function () {
+        //Dropdownlist Selectedchange event
+        $("#groupid").change(function () {
+            $("#item_category").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetCategory")', // we are calling json method
+                async: false,
+                dataType: 'json',
+
+                data: { id: $("#groupid").val() },
+                // here we are get value of selected country and passing same value
+                // as inputto json method GetStates.
+
+                success: function (states) {
+                    // states contains the JSON formatted list
+                    // of states passed from the controller
+                    $("#item_category").append('<option value="0"> select category </option>');
+                    $.each(states, function (i, state) {
+                        $("#item_category").append('<option value="' + state.Value + '">' +
+                             state.Text + '</option>');
+                        // here we are adding option for States
+
+                    });
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve categories.' + ex);
+                }
+            });
+              return false;
+          })
+
+        $("#item_category").change(function () {
+            $("#item_brand").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetBrand")', // we are calling json method
+                async: false,
+                dataType: 'json',
+
+                data: { id: $("#item_category").val() },
+                // here we are get value of selected country and passing same value
+               // as inputto json method GetStates.
+
+                success: function (states) {
+                    // states contains the JSON formatted list
+                    // of states passed from the controller
+
+                    $.each(states, function (i, state) {
+                        $("#item_brand").append('<option value="' + state.Value + '">' +
+                             state.Text + '</option>');
+                        // here we are adding option for States
+
+                    });
+                },
+            error: function (ex) {
+                alert('Failed to retrieve states.' + ex);
+            }
+        });
+        return false;
+        })
+
+
+        $("#unitid").change(function () {
+            $("#size").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetSizes")', // we are calling json method
+                async: false,
+                dataType: 'json',
+
+                data: { id: $("#unitid").val() },
+                // here we are get value of selected country and passing same value
+                // as inputto json method GetStates.
+
+                success: function (states) {
+                    // states contains the JSON formatted list
+                    // of states passed from the controller
+
+                    $.each(states, function (i, state) {
+                        $("#size").append('<option value="' + state.Value + '">' +
+                             state.Text + '</option>');
+                        // here we are adding option for States
+
+                    });
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+                 return false;
+        })
+
+       @* $("#size").change(function () {
+            $("#volumn").empty();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("GetVolumn")', // we are calling json method
+                async: false,
+                dataType: 'json',
+
+                data: { uid: $("#unitid").val(),
+                        sid: $("#sizeid").val()
+                      },
+                // here we are get value of selected country and passing same value
+                // as inputto json method GetStates.
+
+                success: function (states) {
+                    // states contains the JSON formatted list
+                    // of states passed from the controller
+
+                    $.each(states, function (i, state) {
+                        $("#volumn").append('<option value="' + state.Value + '">' +
+                             state.Text + '</option>');
+                        // here we are adding option for States
+
+                    });
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+              return false;
+        })*@
+        $('.datepicker').datepicker({
+            dateFormat: 'mm-dd-yy'
+        });
+    });
+    //$(function () {
+    //    $("#item_category").on("change", function (e) {
+    //        var ddlvalue = $(this).val();
+    //        if (ddlvalue == '1')
+    //            $("#typediv").css("display", "block");
+    //        else
+    //            $("#typediv").css("display", "none");
+    //    });
+    //});
+</script>
+@using (Html.BeginForm("CreateItem", "Item", FormMethod.Post, new { @class = "navbar-form navbar-left" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+
+
+
+    <section class="content" style="padding-top:10px;width:550px; ">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-default" style="padding-top:0px;">
+                    <div class="panel-heading">
+                        @*<h4 class="box-title">Item</h4>*@
+                    </div>
+
+                    <div class="panel-body">
+                        <div class="panel-group">
+
+                            <form role="form">
+                                <div class="box-body">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-xs-12 col-md-12" style="padding-left:30px;"> <h4 class="box-title" style="height:1px;font-weight:bold;color:darkgray">New Item Details</h4></div>
+                                            @* <div class="col-xs-6 col-md-4"> </div>*@
+                                        </div>
+                                        <hr class="divider" />
+
+                                        @*<div class="form-group" >*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">
+                                                    @Html.LabelFor(model => model.groupid, "Group :", new { @class = "lblfcolor" })
+                                                </div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @Html.DropDownList("groupid", ViewData["group"] as SelectList, "--Select group--", new { @class = "form-control", @id = "groupid" })
+                                                    @Html.ValidationMessageFor(model => model.groupid)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">
+                                                    @Html.LabelFor(model => model.item_category, "Category :", new { @class = "lblfcolor" })
+                                                </div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @*   @Html.DropDownList("item_category",ViewData["category"] as SelectList,"--Select Category--",new { @class = "form-control", @id = "item_category" })*@
+                                                    @Html.DropDownList("item_category", new SelectList(string.Empty, "Value", "Text"), "Please select a Category", new { style = "width:250px", @class = "form-control", @id = "item_category" })
+
+                                                    @Html.ValidationMessageFor(model => model.item_category)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">
+                                                    @Html.LabelFor(model => model.item_brand, "Brand :", new { @class = "lblfcolor" })
+                                                </div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @* @Html.DropDownList("item_brand",ViewData["brand"] as SelectList, "Please select a State", new { style = "width:250px", @class = "dropdown1", @id = "item_brand" })*@
+                                                    @Html.DropDownList("item_brand", new SelectList(string.Empty, "Value", "Text"), "Please select a State", new { style = "width:250px", @class = "form-control", @id = "item_brand" })
+
+                                                    @Html.ValidationMessageFor(model => model.item_brand)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+
+                                        @* <div class="form-group" style="padding-left:50px;display:none; " id="typediv">
+                                             <div class="row">
+                                            <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.item_type,"Type :", new {@class="lblfcolor" })
+                                              </div>
+                                            <div  class="col-xs-3 ">      @Html.DropDownList("item_type",ViewData["type"] as SelectList,"--Select Type--",new { @class = "form-control", @id = "item_type" })
+
+                                                   @Html.ValidationMessageFor(model => model.item_type)</div>
+
+                                            </div>
+                                                     </div>*@
+
+                                        @*   <hr class="divider" />*@
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">   @Html.LabelFor(model => model.serial_no, "Serial Number :", new { @class = "lblfcolor" })</div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @Html.TextBoxFor(model => model.serial_no, new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.serial_no)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">   @Html.LabelFor(model => model.item_name, "Item Name :", new { @class = "lblfcolor" })</div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @Html.TextBoxFor(model => model.item_name, new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.item_name)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">
+                                                    @Html.LabelFor(model => model.unitid, "Unit :", new { @class = "lblfcolor" })
+                                                </div>
+                                                <div class="col-xs-7 col-md-8 ">
+                                                    @Html.DropDownList("unitid", ViewData["unit"] as SelectList, "--Select Unit--", new { @class = "form-control", @id = "unitid" })
+                                                    @Html.ValidationMessageFor(model => model.unitid)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+
+
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">
+                                                    @Html.LabelFor(model => model.size, "Size :", new { @class = "lblfcolor" })
+                                                </div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @* @Html.DropDownList("item_brand",ViewData["brand"] as SelectList, "Please select a State", new { style = "width:250px", @class = "dropdown1", @id = "item_brand" })*@
+                                                    @Html.DropDownList("size", new SelectList(string.Empty, "Value", "Text"), "Please select a Size", new { style = "width:250px", @class = "form-control", @id = "size" })
+
+                                                    @Html.ValidationMessageFor(model => model.size)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">   @Html.LabelFor(model => model.unit_price, "Price :", new { @class = "lblfcolor" })</div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @Html.TextBoxFor(model => model.unit_price, new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.unit_price)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">   @Html.LabelFor(model => model.test_price, "Cost per test :", new { @class = "lblfcolor" })</div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @Html.TextBoxFor(model => model.test_price, new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.test_price)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">   @Html.LabelFor(model => model.volumn, "No of Test :", new { @class = "lblfcolor" })</div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @Html.TextBoxFor(model => model.volumn, new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.volumn)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">    @Html.LabelFor(model => model.expiry_date, "Date of Expiray :", new { @class = "lblfcolor" })</div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @Html.TextBoxFor(model => model.expiry_date, new { @class = "form-control datepicker", placeholder = "Enter date here...", @id = "expiry_date" })
+                                                    @Html.ValidationMessageFor(model => model.expiry_date)
+                                                </div>
+
+
+                                            </div>
+                                        @*</div>*@
+
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">   @Html.LabelFor(model => model.rol, "Re-Oreder Leval :", new { @class = "lblfcolor" })</div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @Html.TextBoxFor(model => model.rol, new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.rol)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">   @Html.LabelFor(model => model.ropoint, "Re-Oreder Point :", new { @class = "lblfcolor" })</div>
+                                                <div class="col-xs-7 col-md-8 ">
+                                                    @Html.TextBoxFor(model => model.ropoint, new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.ropoint)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+
+                                        @* <div class="form-group" style="padding-left:50px;">
+                                             <div class="row">
+                                            <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.supplier,"Supplier :", new {@class="lblfcolor" })
+                                              </div>
+                                            <div  class="col-xs-3 ">   @Html.DropDownListFor(model=>model.Vendor.vendor_id,(SelectList)ViewBag.Suppliers,"--Select Supplier--",new { @class = "form-control"})
+                                                @Html.ValidationMessageFor(model => model.supplier)</div>
+
+                                            </div>
+                                                     </div>*@
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">
+                                                    @Html.LabelFor(model => model.store_id, "Store :", new { @class = "lblfcolor" })
+                                                </div>
+                                                <div class="col-xs-7  col-md-8">
+                                                    @Html.DropDownList("store_id", ViewData["Store"] as SelectList, "--Select Store--", new { @class = "form-control", @id = "store_id" })
+                                                    @Html.ValidationMessageFor(model => model.store_id)
+                                                </div>
+
+                                            </div>
+                                        @*</div>*@
+
+                                        @*<div class="form-group" style="padding-left:50px;">*@
+                                            <div class="row" style="padding-bottom:5px;">
+                                                <div class="col-xs-5 col-md-4" style="text-align:left;">    @Html.LabelFor(model => model.item_status, "Status :", new { @class = "lblfcolor" })</div>
+                                                <div class="col-xs-7 col-md-8">
+                                                    @Html.RadioButtonFor(m => m.item_status, "Active", new { @Checked = "checked" }) Active
+                                                    @Html.RadioButtonFor(m => m.item_status, "Inactive")  Inactive
+                                                    @Html.ValidationMessageFor(model => model.item_status)
+                                                </div>
+                                            </div>
+                                        @*</div>*@
+
+                                    </div>
+                                    <div class="box-footer">
+                                        <p style="padding-left:200px;">
+                                            <input type="submit" value="Create" class="btn btn-primary" />
+                                            @*<a href="#"> @Html.ActionLink("  Back   ", "Index", "Item", null, new { @class = "btn btn-primary " })</a>*@
+
+                                        </p>
+                                    </div>
+                                </div>
+                                @* </div>*@
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@*<script type="text/javascript">
+        $(document).ready(function () {
+            $('#item_category').change(function () {
+
+                $.ajax({
+                    type: "post",
+                    url: "/Item/GetBrand",
+                    data: { stateId: $('#item_category').val() },
+                    datatype: "json",
+                    traditional: true,
+                    success: function (data) {
+                        var district = "<select id='ddlBrand'>";
+                        district = district + '<option value="">--Select--</option>';
+                        for (var i = 0; i < data.length; i++)
+                        {
+                            district = district + '<option value=' + data[i].Value + '>' + data[i].Text + '</option>';
+                        }
+                        district = district + '</select>';
+                        $('#ddlbrand').html(district);
+                    }
+                });
+            });
+        });
+    </script>  *@
+
+
+@*<div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>*@
+
+@*@section Scripts {
+       <script src="~/Scripts/jquery-1.9.1.min.js"></script>
+     @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+         $(function () {
+             //$.getJSON("/Home/Countries/List", function (data) {
+             //    var items = "<option>---------------------</option>";
+             //    $.each(data, function (i, country) {
+             //        items += "<option value='" + country.Value + "'>" + country.Text + "</option>";
+             //    });
+             //    $("#Countries").html(items);
+             //});
+
+             $("#item_category").change(function () {
+                 $.getJSON("/BrandList/Item/" + $("#item_category > option:selected").attr("value"), function (data) {
+                     var items = "<option>---------------------</option>";
+                     $.each(data, function (i, state) {
+                         items += "<option value='" + state.Value + "'>" + state.Text + "</option>";
+                     });
+                     $("#item_brand").html(items);
+                 });
+             });
+         });
+        </script>
+     }
+*@

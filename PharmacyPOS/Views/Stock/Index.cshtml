@@ -1,0 +1,264 @@
+﻿@model IEnumerable<PharmacyPOS.Models.ItemStock>
+@{
+    ViewBag.Title = "Index";
+}
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+</style>
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/jqueryui")
+@Scripts.Render("~/bundles/jquerymigrate")
+@*
+    <script>
+         $(document).ready(function () {
+
+                $.ajaxSetup({ cache: false });
+
+                $(".editDialog").click(function (e) {
+                    var url = $(this).attr('href');
+                    $("#dialog-edit").dialog({
+                        title: 'Edit Customer',
+                        autoOpen: false,
+                        resizable: false,
+                        height: 355,
+                        width: 400,
+                        show: { effect: 'drop', direction: "up" },
+                        modal: true,
+                        draggable: true,
+                        open: function (event, ui) {
+                            $(this).load(url);
+                            alert(url);
+
+                        },
+                        close: function (event, ui) {
+                            $(this).dialog('close');
+                        }
+                    });
+
+                    $("#dialog-edit").dialog('open');
+                    return false;
+                });
+
+            });
+        </script>*@
+
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+    <div class="col-md-12">
+        <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading ">
+                <h4 class="box-title pull-left hidden-xs">Manage Stock</h4>
+                <div align="right" style="height:30px;">
+                    @* <a href="#"> @Html.ActionLink(" ", "Create", "Brand", null, new { @class="addlink"})@*</a>*@
+                    <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30" /></a>
+
+                </div>
+                <div align="right" style="height:30px;">
+                    @* <a href="#"> @Html.ActionLink(" ", "Create", "Brand", null, new { @class="addlink"})@*</a>*@
+                    @* <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30"  /></a>
+                    *@
+                </div>
+            </div>
+            <div class="panel-body">
+                @*<div class="panel-group">
+                    Manage Stock Balances in your organization's Stock.
+                </div>*@
+                <div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                        @*@using (Html.BeginForm("SearchStock", "Stock", FormMethod.Get))
+                            {
+                                <b>Search by:</b>@Html.DropDownList("item_brand",ViewData["brand"] as SelectList,"--Select Brand--",new { @class = "form-control", @id = "item_brand",style = "width:150px", });@Html.TextBox("search");<input type="submit" value="Search" />*@
+                        @using (Html.BeginForm("Index", "Stock", FormMethod.Get, new { @class = "navbar-form navbar-left" }))
+                        {
+                            <div class="form-group">
+                                @*<input type="text" name="search" value="@ViewBag.search" class="form-control" placeholder="search" id="search" />*@
+                                @Html.TextBox("Item_name", null, new { @class = "form-control", @id = "Item_name" })
+                            </div>
+                            <button type="submit" value="Search" class="btn btn-success">Search</button>
+                        }
+                    </div>
+                </div>
+                @using (Html.BeginForm())
+                {
+                    <div class="panel-group">
+                        <table class="table table-hover">
+                            <tr>
+                                @* <th>
+                                        @Html.DisplayNameFor(model => model.brandId)
+                                    </th>*@
+                                <th style="background:#1c4966; color: #fcfafa;">
+                                    @Html.DisplayName("Item Code")
+                                </th>
+                                <th style="background:#1c4966; color: #fcfafa;">
+                                    @Html.DisplayName("Item Category")
+                                </th>
+                                @*<th style="background:#1c4966; color: #fcfafa;">
+                                        @Html.DisplayName("Brand")
+                                    </th>*@
+                                <th style="background:#1c4966; color: #fcfafa;">
+                                    @Html.DisplayName("Item Name")
+                                </th>
+                                <th style="background:#1c4966; color: #fcfafa;">
+                                    @Html.DisplayName("Stock In Hand")
+                                </th>
+                                <th style="background:#1c4966; color: #fcfafa;">
+                                    @Html.DisplayName("Qty Received")
+                                </th>
+                            </tr>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    @* <td>
+                                            @Html.DisplayFor(modelItem => item.brandId)
+                                        </td>*@
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.itemno)
+                                        @Html.HiddenFor(modelItem => item.itemno, new { @id = "itemno" })
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.itemcategory)
+                                    </td>
+                                    @*<td>
+                                            @Html.DisplayFor(modelItem => item.itembrand)
+                                        </td>*@
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.itemname)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.onhand)
+                                        @Html.HiddenFor(modelItem => item.onhand, new { @id = "onhand" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(modelItem => item.count)
+                                    </td>
+                                    @* <td>
+                                        @Html.ActionLink("Edit", "AddEditRecord", new { id = item.itemno }, new { @class = "editDialog" }) *@
+                                    @*<button class="editDialog">Edit</button>*@
+                                    @*  @Html.ActionLink("Details", "Details", new { id=item.itemno})
+                                        @Html.ActionLink("Delete", "Delete", new { id=item.itemno })*@
+                                    @*</td>*@
+                                </tr>
+                            }
+                            <tr>
+                                <td style="text-align:center;padding-left:200px;">
+                                    <input type="submit" value="save" class="btn btn-primary" />
+                                </td>
+                            </tr>
+
+                        </table>
+                        <div id="dialog-edit" style="display: none">
+                        </div>
+
+
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+        //$(function () {
+        //    try {
+        //        var dir = $('#dir').val();
+        //        var col = $('#col').val();
+        //        var header = $("th a[href*=" + col + "]");
+        //        if (dir == "Ascending") {
+        //            header.text(header.text() + "  ▲")
+        //        }
+        //        if (dir == "Descending") {
+        //            header.text(header.text() + "  ▼");
+        //        }
+
+        //    } catch (e) {
+
+        //    }
+        //})
+
+    //    $(function () {
+    //        $('#urlddl').change(function () {
+    //            var url = $(this).val();
+    //            if (url != null && url != '') {
+    //                window.location.href = url;
+    //            }
+    //        });
+    //});
+
+    $(document).ready(function () {
+
+        $("#Item_name").autocomplete({
+
+             source: function (request, response) {
+
+                    $.ajax({
+                        url: '@Url.Action("AutoCompleteItem")',
+                        async: false,
+                        dataType: "json",
+                        data: {
+                            // id: $("#item_category").val(),
+                            //  tid: $("#item_type").val(),
+                            // bid: $("#Brand").val(),
+                            term: request.term
+                        },
+                        success: function (data) {
+
+                            response(data);
+                            // $("#unitprice").val(data.unit_price);
+                        }
+                    });
+                },
+                //select: function (e, ui) {
+                    //alert(ui.item.value);
+                    @*$.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("GetItemNo")', // we are calling json method
+                        async: false,
+                        dataType: 'json',
+
+                        data: {
+
+                            iname: ui.item.value
+                        },*@
+                        // here we are get value of selected country and passing same value
+                        // as inputto json method GetStates.
+
+                        //success: function (data) {
+
+                        //    $("#Item_no").val(data.ino);
+                        //    $("#uprice").val(data.rate);
+                        //    $("#stock").val(data.stock);
+                        //    $("#unitprice").val(data.rate);
+                        //    document.getElementById("quantity").focus();
+                        //},
+                        //error: function (ex) {
+                        //    alert('Failed to retrieve states.' + ex);
+
+                        //}
+                    //});
+                //}
+            });
+
+
+        });
+
+</script>
+

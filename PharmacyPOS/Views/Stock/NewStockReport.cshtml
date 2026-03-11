@@ -1,0 +1,23 @@
+﻿@model PharmacyPOS.ItemStoreDetail
+
+@{
+    ViewBag.Title = "NewStockReport";
+}
+
+@*<h2>NewStockReport</h2>*@
+ <section class="content" style="padding-top:10px;">
+     <div class="row" >
+           <div class="col-md-12">
+                <div class="panel panel-default" style="padding-top:0px;">
+                    <div class="panel-heading">
+                 <h4 class="box-title">Stock Report</h4>
+            </div>
+                     <div class="panel-body" >
+             <div  class="panel-group">
+@Html.Partial("StockReportViwerPage")
+                 </div>
+                         </div>
+                    </div>
+               </div>
+         </div>
+     </section>

@@ -1,0 +1,53 @@
+﻿@model PharmacyPOS.Models.UserModel
+
+@{
+    ViewBag.Title = "Registration";
+   // Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "";
+}
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true, "Create user failed.please check your details.");
+    <div>
+        <fieldset>
+            <legend>
+                create new user
+            </legend>
+             <div class="editor-label">
+                @Html.LabelFor(u=>u.emp_id)
+            </div>
+             <div class="editor-label">
+                @Html.TextBoxFor(u=>u.emp_id)
+                 @Html.ValidationMessageFor(u=>u.emp_id)
+            </div>
+            <div class="editor-label">
+                @Html.LabelFor(u=>u.username)
+            </div>
+             <div class="editor-label">
+                @Html.TextBoxFor(u=>u.username)
+                 @Html.ValidationMessageFor(u=>u.username)
+            </div>
+             <div class="editor-label">
+                @Html.LabelFor(u=>u.password)
+            </div>
+             <div class="editor-label">
+                @Html.PasswordFor(u=>u.password)
+                 @Html.ValidationMessageFor(u=>u.password)
+            </div>
+             <div class="editor-label">
+                @Html.LabelFor(u=>u.login_status)
+            </div>
+             <div class="editor-label">
+                 @Html.RadioButtonFor(u => u.login_status, "false", new { id = "InActive" })
+                 @Html.Label("InActive","InActive")
+                 @Html.ValidationMessageFor(u=>u.login_status)
+                 @Html.RadioButtonFor(u => u.login_status, "true", new { id = "Active" })
+                 @Html.Label("Active","Active")
+                 @Html.ValidationMessageFor(u=>u.login_status)
+
+            </div>
+            <input type="submit" value="Create User" />
+        </fieldset>
+    </div>
+}

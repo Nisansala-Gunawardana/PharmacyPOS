@@ -1,0 +1,87 @@
+﻿@model IEnumerable<PharmacyPOS.Models.GRNItemServiceReport>
+@{
+    //ViewBag.Title = "GetSalesDetails";
+    Layout = "";
+}
+
+@*<h2>GetSalesDetails</h2>*@
+
+@*<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+@using (Html.BeginForm("Report","Stock",FormMethod.Post)) {*@
+@using (Ajax.BeginForm("Report", new AjaxOptions { UpdateTargetId = "targetId", HttpMethod = "Post", InsertionMode = InsertionMode.Replace }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+<div>
+   <input type="submit" value="Report1" />
+      @*  @Html.ActionLink("Report","Report",Model)*@
+   @* <a href="@Url.Action("Report", new { id="PDF",list= Model})"></a>PDF Report*@
+
+</div>
+<table class="table table-hover">
+    <tr>
+         <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.sale_date)
+        </th>
+     
+        <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.category)
+        </th>
+         <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.brand)
+        </th>
+        <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.itemname)
+        </th>
+       @* <th>
+            @Html.DisplayNameFor(model => model.item_brand)
+        </th>*@
+        <th style="background:#6cc1fc">
+            @Html.DisplayNameFor(model => model.qtyreceived)
+        </th>
+       
+       
+         
+        
+       @* <th style="background:#6cc1fc"></th>*@
+    </tr>
+
+@foreach (var item in Model) {
+    
+    <tr>
+        <td>
+           
+            @DateTime.Parse(Html.DisplayFor(modelItem => item.sale_date).ToString()).ToShortDateString()
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.category)
+        </td>
+         <td>
+            @Html.DisplayFor(modelItem => item.brand)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.itemname)
+        </td>
+       @* <td>
+            @Html.DisplayFor(modelItem => item.item_brand)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.salecount)
+        </td>*@
+        <td>
+            @Html.DisplayFor(modelItem => item.qtyreceived)
+        </td>
+       
+         
+         
+       @* <td>
+          
+        </td>*@
+    </tr>
+}
+
+</table>
+
+}

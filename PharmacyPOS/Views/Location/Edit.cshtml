@@ -1,0 +1,207 @@
+﻿@model PharmacyPOS.tbLocation
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+@*<h2>Edit</h2>*@
+<style>
+    .lblfcolor
+    {
+        color:GrayText;
+        /*font-size:medium;*/
+    }
+   
+    
+</style>
+@*@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+    
+
+<section class="content" style="padding-top:10px;">
+     
+          <div class="row col-md-12" style="padding-left:0px;">
+        <div class="col-md-12">
+          <div class="panel panel-default" >
+            <div class="panel-heading">
+                 <h4 class="box-title">Manage Location</h4>
+            </div>
+    
+            <div class="panel-body">
+             <div  class="panel-group">
+
+        <form role="form">
+            <div class="box-body">
+             <div class="container-fluid">
+         <div class="row">
+        <div class="col-xs-12 col-md-8" style="padding-left:30px;"> <h4 class="box-title" style="height:1px;font-weight:bold;color:darkgray">Location Details</h4></div>
+      
+        </div>
+        <hr class="divider"  />
+     
+                  <div class="form-group" style="padding-left:50px;">
+         <div class="row">
+        <div class="col-xs-4 col-md-3" style="text-align:right;">   @Html.LabelFor(model => model.location,"Location :", new {@class="lblfcolor" })
+          </div>
+        <div  class="col-xs-3 ">   @Html.TextBoxFor(model => model.location, new { @class = "form-control"})
+            @Html.HiddenFor(model => model.locationID)
+            @Html.ValidationMessageFor(model => model.location)</div>
+        
+        </div>
+                 </div>
+                
+      
+         <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-3" style="text-align:right;">   @Html.LabelFor(model => model.address, "Address :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-3 ">       @Html.TextBoxFor(model => model.address, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.address)</div>
+                    
+        </div>
+        </div>
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-3" style="text-align:right;">    @Html.LabelFor(model => model.noofregisters,"No of Registers :", new {@class="lblfcolor" })</div>
+        <div class="col-xs-3 ">    @Html.TextBoxFor(model => model.noofregisters, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.noofregisters)</div>
+        
+        
+        </div>
+        </div>
+   
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-3" style="text-align:right;">    @Html.LabelFor(model => model.lstatus,"Status :", new {@class="lblfcolor" })</div>
+        <div class="col-md-6"> 
+            @if((ViewData["status"].ToString()).Equals("Active"))
+            {
+               @Html.RadioButtonFor(m => m.lstatus, "Active", new { @Checked="checked"});<span>Active</span>
+               @Html.RadioButtonFor(m => m.lstatus, "Inactive"); <span>Inactive</span>
+            }
+          
+            else{
+           
+                 @Html.RadioButtonFor(m => m.lstatus, "Active");<span>Active</span>
+                  @Html.RadioButtonFor(m => m.lstatus,"Inactive",new { @Checked="checked"}) ;<span>Inactive</span>
+            }
+           
+            @Html.ValidationMessageFor(model => model.lstatus)</div>
+        </div>
+        </div>
+     
+        </div>
+        <div class="box-footer">
+        <p style="padding-left:230px;">
+            <input type="submit" value="Save" class="btn btn-primary" />
+              <a href="#" > @Html.ActionLink("  Back   ", "Index", "location", null, new {@class="btn btn-primary " })</a>
+     
+        </p>
+           </div>
+                 </div>
+             
+            </form>
+      </div>
+     </div>
+    </div>
+    </div>
+   </div>
+    </section>
+}*@
+
+@*<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>*@
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+<section class="content" style="padding-top:10px;">
+   
+          <div class="row" >
+        <div class="col-md-12">
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading">
+                 <h4 class="box-title">Location</h4>
+            </div>
+    
+            <div class="panel-body" >
+             <div  class="panel-group">
+
+        <form role="form">
+            <div class="box-body">
+             <div class="container-fluid">
+         <div class="row">
+        <div class="col-xs-12 col-md-8" style="padding-left:30px;"> <h4 class="box-title" style="height:1px;font-weight:bold;color:darkgray">Edit Location Details</h4></div>
+       @* <div class="col-xs-6 col-md-4"> </div>*@
+        </div>
+        <hr class="divider"  />
+     
+                  <div class="form-group" style="padding-left:50px;">
+         <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.location,"Location :", new {@class="lblfcolor" })
+          </div>
+        <div  class="col-xs-3 ">   @Html.TextBoxFor(model => model.location, new { @class = "form-control"})
+             @Html.HiddenFor(model => model.locationID)
+            @Html.ValidationMessageFor(model => model.location)</div>
+        
+        </div>
+                 </div>
+                
+       @*   <hr class="divider" />*@
+         <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.address, "Address :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-6 ">       @Html.TextBoxFor(model => model.address, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.address)</div>
+                    
+        </div>
+        </div>
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.noofregisters,"No of Registers :", new {@class="lblfcolor" })</div>
+        <div class="col-xs-3 ">    @Html.TextBoxFor(model => model.noofregisters, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.noofregisters)</div>
+        
+        
+        </div>
+        </div>
+   
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.lstatus,"Status :", new {@class="lblfcolor" })</div>
+        <div class="col-md-3">  @if((ViewData["status"].ToString()).Equals("Active"))
+            {
+               @Html.RadioButtonFor(m => m.lstatus, "Active", new { @Checked="checked"});<span>Active</span>
+               @Html.RadioButtonFor(m => m.lstatus, "Inactive"); <span>Inactive</span>
+            }
+          
+            else{
+           
+                 @Html.RadioButtonFor(m => m.lstatus, "Active");<span>Active</span>
+                  @Html.RadioButtonFor(m => m.lstatus,"Inactive",new { @Checked="checked"}) ;<span>Inactive</span>
+            }
+            @Html.ValidationMessageFor(model => model.lstatus)</div>
+        </div>
+        </div>
+     
+        </div>
+        <div class="box-footer">
+        <p style="padding-left:200px;">
+             <input type="submit" value="Save" class="btn btn-primary" />
+              <a href="#" > @Html.ActionLink("  Back   ", "Index", "Location", null, new {@class="btn btn-primary " })</a>
+     
+        </p>
+           </div>
+                 </div>
+               @* </div>*@
+            </form>
+      </div>
+     </div>
+    </div>
+    </div>
+   </div>
+  </section>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

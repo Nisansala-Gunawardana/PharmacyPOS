@@ -1,0 +1,178 @@
+﻿@model PharmacyPOS.Models.Supplier
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+     .lblfcolor
+    {
+        color:GrayText;
+        /*font-size:medium;*/
+    }
+</style>
+
+
+@using (Html.BeginForm()) {
+    @Html.ValidationSummary(true)
+
+     
+    <section class="content" style="padding-top:10px;">
+   
+          <div class="row" >
+        <div class="col-md-12">
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading">
+                 <h4 class="box-title">Suppliers</h4>
+            </div>
+    
+            <div class="panel-body" >
+             <div  class="panel-group">
+
+        <form role="form">
+            <div class="box-body">
+             <div class="container-fluid">
+         <div class="row">
+        <div class="col-xs-12 col-md-8" style="padding-left:30px;"> <h4 class="box-title" style="height:1px;font-weight:bold;color:darkgray">New Supplier Details</h4></div>
+       @* <div class="col-xs-6 col-md-4"> </div>*@
+        </div>
+        <hr class="divider"  />
+     
+                  <div class="form-group" style="padding-left:50px;">
+         <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.vendor_name,"Name :", new {@class="lblfcolor" })
+          </div>
+        <div  class="col-xs-3 ">   @Html.TextBoxFor(model => model.vendor_name, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.vendor_name, null, new { @class = "text-danger" })</div>
+        
+        </div>
+                 </div>
+                
+       @*   <hr class="divider" />*@
+         <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.contact_person, "Contact Person :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-6 ">       @Html.TextBoxFor(model => model.contact_person, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.contact_person)</div>
+                    
+        </div>
+        </div>
+                  <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.address, "Address :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-6 ">       @Html.TextBoxFor(model => model.address, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.address, null, new { @class = "text-danger" })</div>
+                    
+        </div>
+        </div>
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.phone,"Phone :", new {@class="lblfcolor" })</div>
+        <div class="col-xs-3 ">    @Html.TextBoxFor(model => model.phone, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.phone)</div>
+        
+        
+        </div>
+        </div>
+
+                 <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.mobile,"Mobile :", new {@class="lblfcolor" })</div>
+        <div class="col-xs-3 ">    @Html.TextBoxFor(model => model.mobile, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.mobile)</div>
+        
+        
+        </div>
+        </div>
+                  <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.fax,"Fax :", new {@class="lblfcolor" })</div>
+        <div class="col-xs-3 ">    @Html.TextBoxFor(model => model.fax, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.fax)</div>
+        
+        
+        </div>
+        </div>
+
+    <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.email,"E-Mail :", new {@class="lblfcolor" })</div>
+        <div class="col-xs-3 ">    @Html.TextBoxFor(model => model.email, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.email)</div>
+        
+        
+        </div>
+        </div>
+
+                 <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.vat_regno,"VAT Registration No :", new {@class="lblfcolor" })</div>
+        <div class="col-xs-3 ">    @Html.TextBoxFor(model => model.vat_regno, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.vat_regno)</div>
+        
+        
+        </div>
+        </div>
+
+                  <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.description,"Remarks :", new {@class="lblfcolor" })</div>
+        <div class="col-xs-3 ">    @Html.TextBoxFor(model => model.description, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.description)</div>
+        
+        
+        </div>
+        </div>
+
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.v_status,"Status :", new {@class="lblfcolor" })</div>
+        <div class="col-md-3">   @Html.RadioButtonFor(m => m.v_status, "Active", new { @Checked="checked"}) Active
+            @Html.RadioButtonFor(m => m.v_status,"Inactive")  Inactive
+            @Html.ValidationMessageFor(model => model.v_status)</div>
+        </div>
+        </div>
+     
+        </div>
+        <div class="box-footer">
+        <p style="padding-left:200px;">
+            <input type="submit" value="Create" class="btn btn-primary" />
+              <a href="#" > @Html.ActionLink("  Back   ", "Index", "Suppliers", null, new {@class="btn btn-primary " })</a>
+     
+        </p>
+           </div>
+                 </div>
+               @* </div>*@
+            </form>
+      </div>
+     </div>
+    </div>
+    </div>
+   </div>
+  </section>
+}
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

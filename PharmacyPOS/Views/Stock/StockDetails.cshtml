@@ -1,0 +1,322 @@
+﻿@*@model IEnumerable<Bar.Models.ItemStock>*@
+@model PagedList.IPagedList<PharmacyPOS.Models.ItemStock>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "StockDetails";
+    var grid = new WebGrid(canPage: false, rowsPerPage: 20,canSort:true);
+    grid.Bind(source: Model, autoSortAndPage: false);
+}
+
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+</style>
+
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+    <div class="col-md-12">
+        <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading " style="height:50px;">
+                <h4 class="box-title pull-left hidden-xs">Stock Details </h4>
+                <div align="right">
+                    @*<a href="#">*@ @*@Html.ActionLink(" ", "Index", "ItemSale", null, new { @class="addlink"})*@@*</a>*@
+                     <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30"  /></a>
+                    
+                   
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="panel-group">
+
+                </div>
+                <div class="panel-group">
+                    <div id="searchdiv" class="collapse out " style="">
+                        @using (Html.BeginForm("StockDetails", "Stock", FormMethod.Get))
+                        {
+                            <b>Search by:</b> @Html.DropDownList("category", new SelectList(ViewBag.Categories, "Value", "Text"), "Select Category", new { @class = "form-control", @id = "category", @style = "width:250px;display:inline-block;margin-left:10px;margin-right:10px;" });<input type="submit" value="Search" class="btn btn-success" />
+                            @*@Html.Hidden("category", null, new { @class = "form-control", @id = "cid" })*@
+                        }
+                        @*<div class="form-group" style="padding-left:50px;">
+            <div class="row">
+                <div class="col-xs-4 col-md-2" style="text-align:right;">   Search By:</div>
+                <div class="col-md-3">
+                    @Html.DropDownList("StockList", new SelectList(ViewBag.Categories, "Value", "Text"), "Select Category", new { @class = "form-control", @id = "category" })
+                </div>
+            </div>
+        </div>*@
+                    </div>
+                </div>
+                <div class="panel-group">
+                    <div align="right" style="padding-right:30px;"><a href="@Url.Action("Report", new { id="PDF"})" class="btn btn-success">Export to PDF</a> @*<a href="javascript:PrintDivContent('Content');" class="btn btn-success">Print Invoice</a><input type="button" id="cmd" value="Export to PDF" class="btn btn-primary" />*@</div>
+                    <div style="align-items:center" id="Content">
+                        <table style="vertical-align:middle;">
+                            <tr>
+                                <td rowspan="7">@*<img src="~/Content/dist/img/Logo-copy.png" style="width:150px;height:150px;padding-right:30px;"/>*@</td>
+                                <td style="font-size:larger">@ViewBag.Company </td>
+                                <td style="text-align:right;padding-left:150px;"><div style="font-size:large">Stock Report </div></td>
+                            </tr>
+                            <tr>
+                                <td>@ViewBag.Address1</td>
+                                <td style="text-align:right;padding-left:150px;">Date: @DateTime.Now</td>
+                            </tr>
+                            <tr>
+                                <td>Tel: @ViewBag.Phone1 /@ViewBag.Phone2</td>
+                            </tr>
+                            <td></td>
+                            @*<tr>
+                  <td>Fax: +94-115245011,</td>
+                    <td></td>
+                </tr>*@
+                            <tr>
+                                <td>E-Mail:@ViewBag.Email</td>
+                                <td></td>
+                            </tr>
+                            @*<tr>
+                  <td>WWW.emexmedical.com</td>
+                    <td></td>
+                </tr>*@
+                            <tr>
+                                <td colspan="3">  </td>
+                            </tr>
+
+                        </table>
+                    </div>
+                    <hr class="divider" />
+                    @*@if (Session["active"].Equals("Salesrep"))
+                    {*@
+                        @grid.GetHtml(
+                        htmlAttributes: new { id = "stockgrid" },
+                        tableStyle: "table table-responsive table-bordered",
+                        headerStyle: "info",
+                        rowStyle: "gridrow",
+                        footerStyle: "table-pager",
+                        columns: grid.Columns(
+                          grid.Column(columnName: "itemno", header: "Item Number",canSort:true),
+                           //grid.Column(columnName: "itemgroup", header: "Item Group", canSort: true),
+                          grid.Column(columnName: "itemcategory", header: "Item Category",canSort:true),
+                           grid.Column(columnName: "itemname", header: "Item Name",canSort:true),
+                            grid.Column(columnName: "onhand", header: "Stock Balance")//,
+                                                                                      //  grid.Column(columnName: "sale_date", header: "Sale Date",format: item => ((item.sale_date == null) ? "" : string.Format("{0:dd-MMMM-yyyy}", item.sale_date))),
+                                                                                      //  grid.Column(columnName:"invoice_status", header: "Status",format: @<span>@item.invoice_status</span>),
+                                                                                      // grid.Column(columnName: "approve_status", header: "Approve Status"),
+                                                                                      // grid.Column(columnName: "", header: "", format: (item) => new HtmlString(Html.ActionLink("View", "ViewInvoice", new { saleid = item.sales_id }).ToString()))
+                           )
+               )
+                    @*}*@
+                    @*<table class="table table-hover">
+        <tr>
+            <th style="background:#1c4966; color: #fcfafa;">
+                @Html.DisplayName("Item Number")
+            </th>
+            <th style="background:#1c4966; color: #fcfafa;">
+                @Html.DisplayName("Item Group")
+            </th>
+            <th style="background:#1c4966; color: #fcfafa;">
+                @Html.DisplayName("Item Category")
+            </th>
+            <th style="background:#1c4966; color: #fcfafa;">
+                @Html.DisplayName("Item Name")
+            </th>
+            <th style="background:#1c4966; color: #fcfafa;">
+                @Html.DisplayName("Stock Balance")
+            </th>
+            @* <th>
+                    @Html.DisplayNameFor(model => model.count)
+                </th>*@
+                    @* <th style="background:#6cc1fc"></th>*@
+                    @*</tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.itemno)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.itemgroup)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.itemcategory)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.itemname)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.onhand)
+                </td>
+                @*<td>
+                        @Html.DisplayFor(modelItem => item.count)
+                    </td>*@
+                    @* <td>
+
+        </td>*@
+                    @*</tr>
+            }
+
+        </table>*@
+                    <br />
+                    <div id="paging" style="text-align:center">
+                        Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)
+                        of @Model.PageCount
+                        @Html.PagedListPager(Model, page => Url.Action("StockDetails", new { page,category=ViewBag.category}))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/jquery-3.0.0.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.22/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+
+<script type="text/javascript">
+
+    $(function () {
+
+        $("#category").on("change", function (e) {
+
+            var ddlvalue = $(this).val();
+            $("#cid").val(ddlvalue);
+            // alert(ddlvalue);
+            
+        })
+
+    });
+    //$('#category').change(function () {
+    //    var selectcat = document.getElementById('#category');
+    //    $.ajax({
+    //        url: '/Stock/StockDetails',
+    //        type: "POST",
+    //        data: { category: selectcat },
+    //            dataType: "JSON",
+    //            contentType: "application/json",
+    //            success: function (d) {
+    //                //check is successfully save to database
+    //                if (d.status == true) {
+    //                    //will send status from server side
+    //                    alert('Successfully done.');
+    //                    //clear form
+
+
+    //                    // document.open("~/ItemSale/ViewInvoice.cshtml");
+    //                }
+    //                else {
+    //                    alert('error occured.');
+    //                }
+    //               // $('#submit').val('Save');
+    //            },
+    //            error: function () {
+    //                alert('Error. Please try again.');
+    //               // $('#submit').val('Save');
+    //            }
+    //        });
+    //})
+
+
+    function PrintDivContent(divId) {
+        var printContent = document.getElementById(divId);
+        var WinPrint = window.open('', '', 'left=0,top=0,toolbar=0,status=0');
+        WinPrint.document.write(printContent.innerHTML);
+        WinPrint.document.close();
+        WinPrint.focus();
+        WinPrint.print();
+        //   function printDiv(divName) {
+        //var printContents = document.getElementById(divId).innerHTML;
+        //var originalContents = document.body.innerHTML;
+
+        //document.body.innerHTML = printContents;
+
+        //window.print();
+
+        //document.body.innerHTML = originalContents;
+        //  }
+    }
+
+    //$('#cmd').click(function () {
+    //    html2canvas($('#Content')[0], {
+    //        onrendered: function (canvas) {
+    //            var data = canvas.toDataURL();
+    //            var docDefinition = {
+    //                content: [{
+    //                    image: data,
+    //                    width: 500
+    //                }]
+    //            };
+    //            pdfMake.createPdf(docDefinition).download("Stock.pdf");
+    //        }
+    //    });
+    //});
+    //var doc = new jsPDF();
+    //var specialElementHandlers = {
+    //    '#editor': function (element, renderer) {
+    //        return true;
+    //    }
+    //};
+    //$('#cmd').click(function () {
+    //    alert('nij');
+    //    doc.fromHTML($('#contentdiv').html(), 15, 15, {
+    //        'width': 170,
+    //        'elementHandlers': specialElementHandlers
+    //    });
+    //    doc.save('Invoice.pdf');
+    //});
+    //$(document).ready(function () {
+    //    $('#pdf').click(function () {
+    //    //validation of order
+    //     alert('nisha');
+    //    // alert(orderItems.length);
+
+    //    //Save if valid
+    //   // if (isAllValid) {
+    //     $("input[name='content']").val($("#contentdiv").html());
+
+    //        $(this).val('Please wait...');
+
+    //        $.ajax({
+    //            url: '/ItemSale/Export',
+    //            type: "POST",
+    //            data: { GridHtml: $("#content").val() },
+    //            dataType: "JSON",
+    //            contentType: "application/json",
+    //            success: function (d) {
+    //                //check is successfully save to database
+    //                if (d.status == true) {
+    //                    //will send status from server side
+    //                    alert('Successfully done.');
+    //                    //clear form
+
+
+    //                    // document.open("~/ItemSale/ViewInvoice.cshtml");
+    //                }
+    //                else {
+    //                    alert('error occured.');
+    //                }
+    //               // $('#submit').val('Save');
+    //            },
+    //            error: function () {
+    //                alert('Error. Please try again.');
+    //               // $('#submit').val('Save');
+    //            }
+    //        });
+    //   // }
+
+    //});
+    //});
+</script>

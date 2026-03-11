@@ -1,0 +1,253 @@
+﻿@*@model List<PharmacyPOS.PriceList_ItemDtls>
+@using PagedList.Mvc;*@
+@model PagedList.IPagedList<PharmacyPOS.PriceList_ItemDtls>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Index";
+    var grid = new WebGrid(canPage: false, rowsPerPage: 10);
+    grid.Bind(source: Model, rowCount: ViewBag.TotalRows, autoSortAndPage: false);
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+
+    .mainpanel {
+        margin-left: 230px;
+        min-height: 636px;
+        padding: 20px;
+        padding-top: 20px;
+        padding-right: 20px;
+        padding-bottom: 20px;
+        padding-left: 20px;
+    }
+
+    .info th {
+        background: #1c4966 !important;
+        /* #A2B9D1*/
+    }
+
+        .info th a {
+            color: #fcfafa;
+            font-weight: normal;
+        }
+
+
+    #pager a {
+        background: #1c4966;
+        color: #fcfafa;
+        text-decoration: none;
+    }
+
+        #pager a:hover {
+            background: green;
+            color: #fcfafa;
+            text-decoration: underline;
+        }
+</style>
+<link rel="stylesheet" href="~/Content/bootstrap/css/bootstrap.min.css">
+
+<section class="content" style="padding-top:10px;">
+
+    <div class="row">
+        <div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+            <div class="col-md-12">
+                <div class="panel panel-default" style="padding-top:0px;">
+                    <div class="panel-heading ">
+                        <h4 class="box-title pull-left hidden-xs">Manage Price List</h4>
+                        <div align="right">
+                            @* @Html.ActionLink(" ", "Create", "Item", null, new { @class="addlink"})*@
+                            <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30" /></a>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="panel-group">
+                            Manage all price list details in your organization.
+                        </div>
+                        <div class="panel-group">
+                            <div id="searchdiv" class="collapse out">
+
+                                @using (Html.BeginForm("Index", "PriceList", FormMethod.Get, new { @class = "navbar-form navbar-left" }))
+                                {
+                                <div class="form-group">
+                                    @*<input type="text" name="search" value="@ViewBag.search" class="form-control" placeholder="search" />*@
+                                    @Html.TextBox("Item_name", null, new { @class = "form-control", @id = "Item_name" })
+                                </div>
+                                    <button type="submit" value="Search" class="btn btn-success">Search</button>
+                                }
+                            </div>
+                        </div>
+                        <div class="panel-group">
+                            <div class="panel-group">
+                                @if (Session["active"].Equals("Salesrep"))
+                                {
+                                    @grid.GetHtml(
+                                    htmlAttributes: new { id = "pricelistgrid" },
+                                  tableStyle: "table table-responsive table-bordered",
+                                  headerStyle: "info",
+                                   rowStyle: "gridrow",
+                                   footerStyle: "table-pager",
+                                  columns: grid.Columns(
+                                      grid.Column(columnName:"item_no", header: "Item No"),
+                                      grid.Column(columnName:"invt_Item.item_name", header: "Item Name"),
+                                      grid.Column(columnName: "invt_Item.tblUnit.unit", header: "Unit"),
+                                      //grid.Column(columnName: "sale_date", header: "Sale Date",format: item => ((item.sale_date == null) ? "" : item.sale_date.ToString("MM/dd/yyyy"))),
+                                    //  grid.Column(columnName:"invt_Item.tblsize.size", header: "Size"),
+                                      grid.Column(columnName:"test_price", header: "Cost per Test"),
+                                      grid.Column(columnName:"unit_price", header: "Price")
+                                      //grid.Column(columnName:"", header: "",format: @item => Html.ActionLink(" ", "Edit", new {  id=item.item_no }, new {@class= "glyphicon glyphicon-edit" }))
+
+                                     )
+                              )
+                                }
+                                else
+                                {
+
+
+                                    @grid.GetHtml(
+                           htmlAttributes: new { id = "pricelistgrid" },
+                         tableStyle: "table table-responsive table-bordered",
+                         headerStyle: "info",
+                          rowStyle: "gridrow",
+                          footerStyle: "table-pager",
+                         columns: grid.Columns(
+                             grid.Column(columnName:"item_no", header: "Item No"),
+                             grid.Column(columnName:"invt_Item.item_name", header: "Item Name"),
+                             grid.Column(columnName: "invt_Item.tblUnit.unit", header: "Unit"),
+                             //grid.Column(columnName: "sale_date", header: "Sale Date",format: item => ((item.sale_date == null) ? "" : item.sale_date.ToString("MM/dd/yyyy"))),
+                           //  grid.Column(columnName:"invt_Item.tblsize.size", header: "Size"),
+                             grid.Column(columnName:"test_price", header: "Cost per Test"),
+                             grid.Column(columnName:"unit_price", header: "Price"),
+                             grid.Column(columnName:"", header: "",format: @item => Html.ActionLink(" ", "Edit", new {  id=item.item_no }, new {@class= "glyphicon glyphicon-edit" }))
+
+                            )
+                     )
+                                }
+                                <div class="row">
+                                    <div class="col-sm-6" id="pager">
+                                        Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)
+                                        of @Model.PageCount
+                                        @Html.PagedListPager(Model, page => Url.Action("Index", new { page }))
+                                        @*@grid.PagerList(mode: WebGridPagerModes.All, paginationStyle: "pagination pagination-small pagination-right")*@
+                                        @*@grid.Pager(WebGridPagerModes.All)*@
+                                    </div>
+                                </div>
+
+                                @*@Html.Hidden("dir", grid.SortDirection)
+                                @Html.Hidden("col", grid.SortColumn)*@
+
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+@*<script src="~/Scripts/jquery-3.0.0.js"></script>
+<script src="~/Scripts/bootstrap.min.js"></script>*@
+<script>
+    $(function () {
+        try {
+            var dir = $('#dir').val();
+            var col = $('#col').val();
+            var header = $("th a[href*=" + col + "]");
+            if (dir == "Ascending") {
+                header.text(header.text() + "  ▲")
+            }
+            if (dir == "Descending") {
+                header.text(header.text() + "  ▼");
+            }
+
+        } catch (e) {
+
+        }
+    })
+
+    $(function () {
+        $('#urlddl').change(function () {
+            var url = $(this).val();
+            if (url != null && url != '') {
+                window.location.href = url;
+            }
+        });
+    });
+     $(document).ready(function () {
+
+        $("#Item_name").autocomplete({
+
+             source: function (request, response) {
+                
+                    $.ajax({
+                        url: '@Url.Action("AutoCompleteItem")',
+                        async: false,
+                        dataType: "json",
+                        data: {
+                            // id: $("#item_category").val(),
+                            //  tid: $("#item_type").val(),
+                            // bid: $("#Brand").val(),
+                            term: request.term
+                        },
+                        success: function (data) {
+
+                            response(data);
+                            // $("#unitprice").val(data.unit_price);
+                        }
+                    });
+                },
+                //select: function (e, ui) {
+                    //alert(ui.item.value);
+                    @*$.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("GetItemNo")', // we are calling json method
+                        async: false,
+                        dataType: 'json',
+
+                        data: {
+
+                            iname: ui.item.value
+                        },*@
+                        // here we are get value of selected country and passing same value
+                        // as inputto json method GetStates.
+
+                        //success: function (data) {
+
+                        //    $("#Item_no").val(data.ino);
+                        //    $("#uprice").val(data.rate);
+                        //    $("#stock").val(data.stock);
+                        //    $("#unitprice").val(data.rate);
+                        //    document.getElementById("quantity").focus();
+                        //},
+                        //error: function (ex) {
+                        //    alert('Failed to retrieve states.' + ex);
+
+                        //}
+                    //});
+                //}
+            });
+
+
+        });
+</script>

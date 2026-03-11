@@ -1,0 +1,173 @@
+﻿@model IEnumerable<PharmacyPOS.Models.SalesItemServicesReport>
+@{
+    //ViewBag.Title = "GetSalesDetails";
+    Layout = "";
+}
+
+@*<h2>GetSalesDetails</h2>*@
+
+@*@using (Html.BeginForm("Report","ItemSale",FormMethod.Post)) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+*@<div>
+  @* <input type="submit" value="Report" />
+      <div align="right" style="padding-right:30px;"><a href="@Url.Action("Report", new { id="PDF"})" class="btn btn-success">Export to PDF</a></div>*@
+      @*  @Html.ActionLink("Report","Report",Model)*@
+   @* <a href="@Url.Action("Report", new { id="PDF",list= Model})"></a>PDF Report*@
+
+</div>
+    <div id="reportcontent">
+     <div style="align-items:center">
+               <table style="vertical-align:middle;">
+                    <tr>
+                        <td  rowspan="7"><img src="~/Content/dist/img/Logo_copy.png" style="width:175px;height:150px;padding-right:30px;"/></td>
+                        <td style="font-size:larger">@ViewBag.Company</td>
+                        <td style="text-align:right;padding-left:150px;"><div style="font-size:large">Item Sales Report </div></td>
+                    </tr>
+                    <tr>
+                        <td>@ViewBag.Address1</td>
+                        <td style="text-align:right;padding-left:150px;">Date: @DateTime.Now.ToShortDateString()</td>
+                    </tr>
+                    <tr>
+                        <td>Tel: @ViewBag.Phone1 / @ViewBag.Phone2</td>
+                    </tr>
+                  
+                    @*<tr>
+                      <td>Fax: +94-115245011,</td>
+                        <td></td>
+                    </tr>*@
+                    <tr>
+                        <td>E-Mail:@ViewBag.Email</td>
+                        <td></td>
+                    </tr>
+                    @*<tr>
+                      <td>WWW.emexmedical.com</td>
+                        <td></td>
+                    </tr>*@
+                    <tr>
+                        <td colspan="3">  </td>
+					</tr>
+                   
+                </table>
+                     </div>
+                 <hr class="divider"  />
+                 <table class="table table-hover">
+                     <tr>
+                         <th style="background:#1c4966; color: #fcfafa;">
+                             @Html.DisplayName("Invoice Date")
+                         </th>
+                         <th style="background:#1c4966; color: #fcfafa;">
+                             @Html.DisplayName("Category")
+                         </th>
+                         @*<th style="background:#1c4966; color: #fcfafa;">
+            @Html.DisplayName("Brand")
+        </th>*@
+                         <th style="background:#1c4966; color: #fcfafa;">
+                             @Html.DisplayName("Item Name")
+                         </th>
+                         @* <th>
+            @Html.DisplayNameFor(model => model.item_brand)
+        </th>*@
+                         <th style="background:#1c4966; color: #fcfafa;">
+                             @Html.DisplayName("Qty")
+                         </th>
+                         <th style="background:#1c4966; color: #fcfafa;">
+                             @Html.DisplayName("Payment Type")
+                         </th>
+                         <th style="background:#1c4966; color: #fcfafa;">
+                             @Html.DisplayName("Total")
+                         </th>
+
+
+
+                         @* <th style="background:#6cc1fc"></th>*@
+                     </tr>
+                     @{ float runningTotal = 0F;
+                         float itotal = 0F;}
+                     @foreach (var item in Model)
+                     {
+                         itotal = item.saletotal;
+                     <tr>
+                         <td>
+
+                             @DateTime.Parse(Html.DisplayFor(modelItem => item.sale_date).ToString()).ToShortDateString()
+                         </td>
+                         <td>
+                             @Html.DisplayFor(modelItem => item.category)
+                         </td>
+                         @*<td>
+            @Html.DisplayFor(modelItem => item.brand)
+        </td>*@
+                         <td>
+                             @Html.DisplayFor(modelItem => item.itemname)
+                         </td>
+                         @*<td>
+            @Html.DisplayFor(modelItem => item.item_brand)
+        </td>*@
+                         <td>
+                             @Html.DisplayFor(modelItem => item.salecount)
+                         </td>
+                         <td>
+                             @Html.DisplayFor(modelItem => item.sale_type)
+                         </td>
+                         <td align="right">
+
+                             @String.Format("{0:0.00}", itotal)
+                             @*@Html.DisplayFor(modelItem => item.saletotal)*@
+                         </td>
+
+
+
+                         @* <td>
+
+        </td>*@
+                     </tr>
+                         runningTotal += item.saletotal;
+
+                     }
+                     <tr>
+                         <td></td>
+                         <td></td>
+                         <td></td>
+                         <td></td>
+                         <td>Total</td>
+                         <td align="right">@runningTotal.ToString()</td>
+                     </tr>
+                 </table>
+        </div>
+    
+    <hr class="divider"  />
+                
+    <div><a href="javascript:PrintDivContent('reportcontent');" class="btn btn-success">Print Report</a>
+                 <input type="button" id="cmd" value="Export to PDF" class="btn btn-primary"/>
+    </div>
+@*}*@
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.68/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+<script type="text/javascript">
+    function PrintDivContent(divId) {
+        var printContent = document.getElementById(divId);
+        var WinPrint = window.open('', '', 'left=0,top=0,toolbar=0,status=0');
+        WinPrint.document.write(printContent.innerHTML);
+        WinPrint.document.close();
+        WinPrint.focus();
+        WinPrint.print();
+    }
+   
+    $('#cmd').click(function () {
+       // alert('niha');
+        html2canvas($('#reportcontent')[0], {
+            onrendered: function (canvas) {
+                var data = canvas.toDataURL();
+                var docDefinition = {
+                    content: [{
+                        image: data,
+                        width: 500
+                    }]
+                };
+                pdfMake.createPdf(docDefinition).download("ItemSalesReport.pdf");
+            }
+        });
+    });
+
+</script>

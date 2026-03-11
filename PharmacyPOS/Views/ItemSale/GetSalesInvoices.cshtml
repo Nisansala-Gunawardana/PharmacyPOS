@@ -1,0 +1,256 @@
+﻿@model PagedList.IPagedList<PharmacyPOS.Models.ItemSales>
+@using PagedList.Mvc;
+@using PagedList;
+@{
+    ViewBag.Title = "GetSalesInvoices";
+    var grid = new WebGrid(canPage: false, rowsPerPage: 20);
+    grid.Bind(source: Model, rowCount: ViewBag.TotalRows, autoSortAndPage: false);
+ 
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .addlink1 {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/server_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+
+
+    .mainpanel {
+        margin-left: 230px;
+        min-height: 636px;
+        padding: 20px;
+        padding-top: 20px;
+        padding-right: 20px;
+        padding-bottom: 20px;
+        padding-left: 20px;
+    }
+
+    .info th {
+        background: #1c4966 !important;
+        /* #A2B9D1*/
+    }
+
+        .info th a {
+            color: #fcfafa;
+            font-weight: normal;
+        }
+
+
+    #pager a {
+        background: #1c4966;
+        color: #fcfafa;
+        text-decoration: none;
+    }
+
+        #pager a:hover {
+            background: green;
+            color: #fcfafa;
+            text-decoration: underline;
+        }
+    .table-pager > td {
+        padding-top: 10px;
+    }
+
+        .table-pager > td > a {
+            background-color: #f5f5f5;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            padding: 3px 7px;
+        }
+
+            .table-pager > td > a:hover {
+                background-color: #f0f0f0;
+            }
+</style>
+
+@* <link rel="stylesheet" href="~/Content/bootstrap/css/bootstrap.min.css">*@
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" rel="stylesheet">
+<link href="~/Content/PagedList.css" rel="stylesheet" />
+
+<section class="content" style="padding-top:10px;">
+
+    <div class="row">
+        <div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+            <div class="col-md-12">
+                <div class="panel panel-default" style="padding-top:0px;">
+                    <div class="panel-heading ">
+                        <h4 class="box-title pull-left hidden-xs">Invoice Details </h4>
+                        <div align="right">
+                            @if (!Session["active"].Equals("Salesrep"))
+                            {
+                                @*@Html.ActionLink(" ", "Index", "ItemSale", null, new { @class="addlink"})*@
+                                @Html.ActionLink(" ", "POSIndex", "ItemSale", null, new { @class = "addlink" })
+                               // @Html.ActionLink(" ", "MachineInvoiceIndex", "ItemSale", null, new { @class = "addlink1" })
+                            }
+                            <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30" /></a>
+                        </div>
+
+                    </div>
+                    <div class="panel-body">
+                        <div class="panel-group">
+                            All Invoice details in your organization.
+                        </div>
+                        <div class="panel-group">
+                            <div id="searchdiv" class="collapse out">
+
+                                @using (Html.BeginForm("GetSalesInvoices", "ItemSale", FormMethod.Get, new { @class = "navbar-form navbar-left" }))
+                                {
+                                    <div class="form-group">
+                                        <input type="text" name="search" value="@ViewBag.search" class="form-control" placeholder="search" />
+                                    </div>
+                                    <button type="submit" value="Search" class="btn btn-success">Search</button>
+                                }
+                            </div>
+                        </div>
+                        <div class="panel-group">
+                            @if (Session["active"].Equals("Salesrep"))
+                            {
+                                @grid.GetHtml(
+                                htmlAttributes: new { id = "invoicegrid" },
+                                tableStyle: "table table-responsive table-bordered",
+                                headerStyle: "info",
+                                rowStyle: "gridrow",
+                                footerStyle: "table-pager",
+                                columns: grid.Columns(
+                                  grid.Column(columnName:"sales_id", header: "Invoice No"),
+                                //  grid.Column(columnName: "tbCustomer.Cusname", header: "Customer"),
+                                  grid.Column(columnName: "sale_date", header: "Sale Date",format: item => ((item.sale_date == null) ? "" : string.Format("{0:dd-MMMM-yyyy}", item.sale_date))),
+                                  grid.Column(columnName:"invoice_status", header: "Status",format: @<span>@item.invoice_status</span>),
+                                  grid.Column(columnName: "approve_status", header: "Approve Status"),
+                                  grid.Column(columnName: "", header: "", format: (item) => new HtmlString(Html.ActionLink("View", "ViewInvoice", new { saleid = item.sales_id }).ToString()))
+                                                    )
+                                        )
+                            }
+                            else
+                            {
+                                @grid.GetHtml(
+                                htmlAttributes: new { id = "invoicegrid" },
+                                tableStyle: "table table-responsive table-bordered",
+                                headerStyle: "info",
+                                rowStyle: "gridrow",
+                                footerStyle: "table-pager",
+                                columns: grid.Columns(
+                                grid.Column(columnName:"sales_id", header: "Invoice No"),
+                               // grid.Column(columnName: "tbCustomer.Cusname", header: "Customer"),
+                                grid.Column(columnName: "sale_date", header: "Sale Date",format: item => ((item.sale_date == null) ? "" : item.sale_date.ToString("MM/dd/yyyy"))),
+                                grid.Column(columnName:"invoice_status", header: "Status",format: @<span>@item.invoice_status</span>),
+                                grid.Column(columnName: "", header: "",
+                                format: (item) =>
+                                {
+                                    if (Session["Active"].Equals("Admin"))
+                                    {
+                                        if (item.sale_type == "Credit")
+                                        {
+                                            return new HtmlString(Html.ActionLink("View", "ViewInvoice", new { saleid = item.sales_id }).ToString() + "|"+Html.ActionLink("Payment","PaymentDetails",new { saleid = item.sales_id }).ToString()+ " | " + Html.ActionLink("Edit", "ItemCancelDetails", new { saleid = item.sales_id }).ToString());
+                                        }
+                                        else
+                                        {
+                                            return new HtmlString(Html.ActionLink("View", "ViewInvoice", new { saleid = item.sales_id }).ToString() + " | " + Html.ActionLink("Edit", "ItemCancelDetails", new { saleid = item.sales_id }).ToString());
+                                        }
+
+                                    }
+                                    else
+                                    {
+                                        return new HtmlString(Html.ActionLink("View", "ViewInvoice", new { saleid = item.sales_id }).ToString()); if (item.sale_type == "Credit")
+                                        {
+                                            return new HtmlString(Html.ActionLink("View", "ViewInvoice", new { saleid = item.sales_id }).ToString() + "|" + Html.ActionLink("Payment", "PaymentDetails", new { saleid = item.sales_id }).ToString());
+                                        }
+                                        else
+                                        {
+                                            return new HtmlString(Html.ActionLink("View", "ViewInvoice", new { saleid = item.sales_id }).ToString());
+                                        }
+                                    }
+                                })
+                                )
+                                )
+
+                            }
+
+                            <div id="paging" style="text-align:center">
+                                Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)
+                                of @Model.PageCount
+                                @Html.PagedListPager(Model, page => Url.Action("GetSalesInvoices", new { page }))
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="~/Scripts/jquery-3.5.1.js"></script>
+@*<script src="~/Scripts/jquery.dataTables.min.js"></script>*@
+<script src="~/Scripts/bootstrap.min.js"></script>
+<script type="text/javascript">
+
+    //$(document).ready(function () {
+    //    $('#invoicegrid').DataTable();
+    //});
+    $(document).ready(function () {
+
+        $('#invoicegrid > tbody > tr').each(function (index) {
+
+            if ($(this).children('td:nth-child(3)').text().trim() == "Due") {
+                $(this).children('td:nth-child(3)').css("background-color", "#fe3533"); //addClass("p-3 mb-2 bg-danger text-white");
+            } else {
+                // $(this).children('td:nth-child(6)').css("background-color", "#228a15");
+                $(this).children('td:nth-child(3)').css("background-color", "#8db046");//addClass("p-3 mb-2 bg-success text-white");
+            }
+
+        });
+    });
+
+</script>
+<script>
+    //$(function () {
+    //    try {
+    //        var dir = $('#dir').val();
+    //        var col = $('#col').val();
+    //        var header = $("th a[href*=" + col + "]");
+    //        if (dir == "Ascending") {
+    //            header.text(header.text() + "  ▲")
+    //        }
+    //        if (dir == "Descending") {
+    //            header.text(header.text() + "  ▼");
+    //        }
+
+    //    } catch (e) {
+
+    //    }
+    //})
+
+    //$(function () {
+
+    //    $('#urlddl').change(function () {
+    //        var url = $(this).val();
+    //        if (url != null && url != '') {
+    //            window.location.href = url;
+    //        }
+    //    });
+    //});
+</script>

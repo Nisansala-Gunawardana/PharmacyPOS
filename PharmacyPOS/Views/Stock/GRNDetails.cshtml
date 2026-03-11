@@ -1,0 +1,878 @@
+﻿@model PharmacyPOS.Models.GRNDetails
+
+@{
+    ViewBag.Title = "GRNDetails";
+}
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+     .lblfcolor
+    {
+        color:GrayText;
+        /*font-size:medium;*/
+    }
+
+      .tablecontainer table {
+        width: 100%;
+        border-collapse: collapse;
+        border-top: 1px solid #BFAEAE;
+        border-right: 1px solid #BFAEAE;
+    }
+    .tablecontainer th {
+        border-bottom: 2px solid #BFAEAE !important;
+    }
+    .tablecontainer th, .tablecontainer td {
+        text-align: left;
+        border-left: 1px solid #BFAEAE;
+        padding: 5px;
+        border-bottom: 1px solid #BFAEAE;
+    }
+</style>
+
+<section class="content" style="padding-top:10px;">
+   
+          <div class="row" >
+        <div class="col-md-12">
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading">
+                 <h4 class="box-title">Good Received Note</h4>
+            </div>
+    
+            <div class="panel-body" >
+             <div  class="panel-group">
+                  <div class="box-body">
+                       <div class="container-fluid">
+                            <div class="row">
+                                
+        <div class="col-xs-12 col-md-8" style="padding-left:30px;"> <h4 class="box-title" style="height:1px;font-weight:bold;color:darkgray">Main Details</h4></div>
+       
+        </div>
+        <hr class="divider"  />
+         <div class="form-group" style="padding-left:50px;">
+             <div class="row">
+                 <div class="col-xs-4 col-md-2" style="text-align:right;">
+                     @Html.LabelFor(model => model.vendor_id, "Supplier :", new { @class = "lblfcolor" })
+                 </div>
+                 <div class="col-xs-2 col-md-3">
+                     @Html.DropDownList("vendor_id", ViewData["vendor"] as SelectList, "--Select Vendor--", new { @class = "form-control", @id = "vendor_id" })
+                     @Html.ValidationMessageFor(model => model.vendor_id)
+                 </div>
+                 <div class="col-xs-6 col-md-2" style="text-align:right;">
+                     @Html.LabelFor(model => model.grn_date, "GRN Date :", new { @class = "lblfcolor" })
+                 </div>
+                 <div class="col-xs-2 col-md-3">
+                     @Html.TextBoxFor(model => model.grn_date, new { @class = "form-control datepicker", placeholder = "Enter date here...", @id = "grndate" })
+                     @Html.ValidationMessageFor(model => model.grn_date)
+                 </div>
+             </div>
+             <br />
+             <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.invoice_no,"Invoice Number :", new {@class="lblfcolor" })
+          </div>
+        <div class="col-xs-2 col-md-3" >   @Html.TextBoxFor(model => model.invoice_no, new { @class = "form-control",@id="invoice_no"})
+            @Html.ValidationMessageFor(model => model.invoice_no)</div>
+                 <div class="col-xs-6 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.goodreceived_date,"Goods Recived Date :", new {@class="lblfcolor" })
+          </div>
+        <div  class="col-xs-2 col-md-3">   @Html.TextBoxFor(model => model.goodreceived_date, new { @class = "form-control datepicker", placeholder = "Enter date here...",@id="goodreceived_date" })
+            @Html.ValidationMessageFor(model => model.goodreceived_date)</div>
+                 </div> 
+             <br />
+             <div class="row">
+                 <div class="col-xs-4 col-md-2" style="text-align:right;">
+                     @Html.LabelFor(model => model.total_amount, "Invoice Amount :", new { @class = "lblfcolor" })
+                 </div>
+                 <div class="col-xs-2 col-md-3">
+                     @Html.TextBoxFor(model => model.total_amount, new { @class = "form-control", @id = "total_amount" })
+                     @Html.ValidationMessageFor(model => model.total_amount)
+                 </div>
+                 <div class="col-xs-4 col-md-2" style="text-align:right;">
+                     @Html.LabelFor(model => model.po_no, "PO Number :", new { @class = "lblfcolor" })
+                 </div>
+                 <div class="col-xs-2 col-md-3">
+                     @Html.TextBoxFor(model => model.po_no, new { @class = "form-control", @id = "pono" })
+                     @Html.ValidationMessageFor(model => model.po_no)
+                 </div>
+             </div>    
+        </div>
+        
+         <div class="form-group" >
+          <div class="row">
+        <div class="col-xs-12 col-md-8" style="padding-left:30px;"> <h4 class="box-title" style="height:1px;font-weight:bold;color:darkgray">Item Details</h4></div>
+       
+        </div>
+        </div>
+                           <br>
+            <div id="orderItems" class="tablecontainer">
+ 
+            </div>
+                           <br>
+           <div class="form-group" style="padding-left:10px;">
+               <div class="row">
+
+                   @*<div class="col-md-2">@Html.Label("Category :", new {@class="lblfcolor" })</div>*@
+                   @*  <div class="col-md-2" id="typediv1" style="display:none;">@Html.Label("Type :", new {@class="lblfcolor" })</div>*@
+                   @*<div class="col-md-2" id="branddiv1" style="display:block;width:120px;">@Html.Label("Brand :", new {@class="lblfcolor" })</div>*@
+
+                   <div class="col-md-2" style="width:100px;">@Html.Label("Code :", new { @class = "lblfcolor" })</div>
+                   <div class="col-md-2" style="width:150px;">@Html.Label("Item Name :", new { @class = "lblfcolor" })</div>
+                   <div class="col-md-2" style="width:100px;">@Html.Label("Batch No :", new { @class = "lblfcolor" })</div>
+                   <div class="col-md-2" style="width:120px;">@Html.Label("Exp Date :", new { @class = "lblfcolor" })</div>
+                   @*<div class="col-md-2"  style="width:100px;">@Html.Label("Qty Ordered :", new {@class="lblfcolor" })</div>*@
+                   <div class="col-md-2" style="width:100px;">@Html.Label("Qty Received :", new { @class = "lblfcolor" })</div>
+                   <div class="col-md-2" style="width:100px;">@Html.Label("Unit Price :", new { @class = "lblfcolor" })</div>
+                   <div class="col-md-2" style="width:120px;">@Html.Label("Retail Price:", new { @class = "lblfcolor" })</div>
+                   <div class="col-md-2" style="width:100px;">@Html.Label(" ", new { @class = "lblfcolor" })</div>
+
+               </div>
+               <div class="row">
+                   <div class="col-md-2" style="width:100px;">
+                       @Html.TextBox("code", null, new { @class = "form-control", @id = "itemcode" })
+                   </div>
+
+                   @*<div class="col-md-2">
+            @Html.DropDownList("item_category", ViewData["category_id"] as SelectList, "--Select Category--", new { @class = "form-control", @id = "item_category" })
+
+        </div>*@
+                   @* <div class="col-md-2" id="typediv" style="display:none;">   @Html.DropDownList("item_type",ViewData["type"] as SelectList,new { @class = "form-control", @id = "item_type" })
+
+        </div>*@
+                   @*<div class="col-md-2" id="branddiv" style="width:120px;display:block;">
+            @Html.DropDownList("Brand", new SelectList(string.Empty, "Value", "Text"), "Please select", new { @class = "form-control", @id = "Brand" })
+
+        </div>*@
+
+                   @* <div class="col-md-2"> @Html.DropDownList("Item_name", new SelectList(string.Empty, "Value", "Text"), "Please select", new {   @class = "form-control", @id = "Item_name"})
+
+        </div>*@
+                   <div class="col-md-2" id="itemdiv" style="display:block;border-color:blue;width:150px;">
+                       @Html.TextBox("Item_name", null, new { @class = "form-control", @id = "Item_name" })
+                       @Html.Hidden("Item_no", null, new { @class = "form-control", @id = "Item_no" })
+                   </div>
+                   @* <div class="col-md-2" id="servdiv" style="display:none;border-color:red;">@Html.TextBox("Service_name", null, new { @class = "form-control",@id = "Service_name" })
+        @Html.Hidden("service_id", null, new {@class = "form-control",@id="service_id" })
+           </div>*@
+                   @*<div class="col-md-2" style="width:100px;">
+            @Html.TextBox("qtyordered", null, new { @class = "form-control" })
+        </div>*@
+                   <div class="col-md-2" style="width:100px;">
+                       @Html.TextBox("batchno", null, new { @class = "form-control", @id = "batchno" })
+                   </div>
+                   <div class="col-md-2" style="width:120px;">
+                       @Html.TextBox("expirydate", null, new { @class = "form-control datepicker", placeholder = "Enter date here...", @id = "expirydate" })
+                   </div>
+                   <div class="col-md-2" style="width:100px;">
+                       @Html.TextBox("qtyreceived", null, new { @class = "form-control" })
+                   </div>
+                   <div class="col-md-2" style="width:120px;">
+                       @Html.TextBox("uprice", null, new { @class = "form-control" })
+                   </div>
+                   <div class="col-md-2" style="width:100px;">
+                       @Html.TextBox("ruprice", null, new { @class = "form-control" })
+                   </div>
+                   <div class="col-md-2">  <input type="button" id="add" value="add" class="btn btn-primary" /></div>
+
+               </div>
+               <br />
+               <br />
+               <div class="row" style="color:red">
+                   @Html.CheckBox("IsChecked", new { @id = "updaterprice" }) <span> Update Retail Price</span>
+               </div>
+            <div style="padding:10px 0px; text-align:right">
+                <input id="submit" type="button" value="Save" class="btn btn-primary"  />
+            </div>
+            </div>    
+        
+        
+                 </div>
+     
+                        </div>
+                      </div>
+    </div>
+     </div>
+    </div>
+    </div>
+ @*  </div>*@
+  </section>
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+@section Scripts{
+  @*  <script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui-1.10.4.custom.min.js"></script>*@
+@* @Styles.Render("~/Content/themes/base/css")*@
+ @Scripts.Render("~/bundles/jquery")
+      @Scripts.Render("~/bundles/jqueryui")
+    <script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+   
+    <script type="text/javascript">
+        @* $(document).ready(function () {
+                $("#Item_name").autocomplete({
+                    source: '@Url.Action("AutoCompleteItem")'
+                    
+                });
+             });*@
+         $(document).ready(function () {
+            $("#itemcode").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Action("AutoCompleteCode")',
+                        async: false,
+                        dataType: "json",
+                        data: {
+                            term: request.term
+                        },
+                        success: function (data) {
+                            response(data);
+                        }
+                    });
+                },
+                select: function (e, ui) {
+                    //alert(ui.item.value);
+                    $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("GetItemName")', // we are calling json method
+                        async: false,
+                        dataType: 'json',
+
+                        data: {
+                            //id: $("#item_category").val(),
+                            // tid: $("#item_type").val(),
+                            //bid: $("#Brand").val(),
+                            icode: ui.item.value
+                        },
+                        // here we are get value of selected country and passing same value
+                        // as inputto json method GetStates.
+
+                        success: function (data) {
+                            //alert('hain');
+                            //alert(data.ino);
+                            //alert(data.rate);
+                            $("#Item_name").val(data.iname);
+                           // $("#uprice").val(data.rate);
+                          //  $("#stock").val(data.stock);
+                            $("#Item_no").val(data.ino);
+                            //$.each(states, function (i, state) {
+                            //    //$("#Item_no").val(state.Value);
+                            //    alert(states.price, states.ino);
+                            //    ino = state.Value;
+                           // $("#unitprice").val(data.rate);
+                            //    // here we are adding option for States
+
+                            //});
+                            // states contains the JSON formatted list
+                            // of states passed from the controller
+
+                            //$.each(states, function (i, state) {
+                            // $("#Item_no").val(state);
+                            // here we are adding option for States
+
+                            //});
+                        },
+                        error: function (ex) {
+                            alert('Failed to retrieve states.' + ex);
+
+                        }
+                    });
+                }
+                });
+
+        });
+                $(document).ready(function () {
+                $("#Item_name").autocomplete({
+                    source: function (request, response) {
+                        $.ajax({
+                            url: '@Url.Action("AutoCompleteItem")',
+                            async: false,
+                            dataType:"json",
+                            data:{
+                             //   id: $("#item_category").val(),
+                                //tid: $("#item_type").val(),
+                              //  bid: $("#Brand").val(),
+                                term:request.term
+                            },
+                            success: function (data) {
+                              
+                                response(data);
+                            }
+                        });
+                    },
+                    select: function (e, ui) {
+                        //alert(ui.item.value);
+                        $.ajax({
+                            type: 'POST',
+                            url: '@Url.Action("GetItemNo")', // we are calling json method
+                        async: false,
+                        dataType: 'json',
+
+                        data: {
+                            //id: $("#item_category").val(),
+                            // tid: $("#item_type").val(),
+                            //bid: $("#Brand").val(),
+                            iname: ui.item.value
+                        },
+                        // here we are get value of selected country and passing same value
+                        // as inputto json method GetStates.
+
+                        success: function (data) {
+                            //alert('hain');
+                            //alert(data.ino);
+                            //alert(data.rate);
+                            $("#Item_no").val(data.ino);
+                           // $("#uprice").val(data.rate);
+                           // $("#stock").val(data.stock);
+                            //$.each(states, function (i, state) {
+                            //    //$("#Item_no").val(state.Value);
+                            //    alert(states.price, states.ino);
+                            //    ino = state.Value;
+                         //   $("#unitprice").val(data.rate);
+                            //    // here we are adding option for States
+
+                            //});
+                            // states contains the JSON formatted list
+                            // of states passed from the controller
+
+                            //$.each(states, function (i, state) {
+                            // $("#Item_no").val(state);
+                            // here we are adding option for States
+
+                            //});
+                        },
+                        error: function (ex) {
+                            alert('Failed to retrieve states.' + ex);
+
+                        }
+                    });
+                    }
+                });
+             });
+      
+       @* $(document).ready(function () {
+            $("#Service_name").autocomplete({
+                source: '@Url.Action("AutoCompleteService")'
+
+            });
+        });*@
+      
+     
+        //Dropdownlist Selectedchange event
+       @* $(document).ready(function () {
+            $("#Brand").change(function () {
+                $("#Item_name").empty();
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetItem")', // we are calling json method
+
+                    dataType: 'json',
+
+                    data: {
+                        id: $("#item_category").val(),
+                        tid: $("#item_type").val(),
+                        bid: $("#Brand").val()
+                    },*@
+                    // here we are get value of selected country and passing same value
+                    // as inputto json method GetStates.
+
+         //           success: function (states) {
+         //               // states contains the JSON formatted list
+         //               // of states passed from the controller
+
+         //               $.each(states, function (i, state) {
+         //                   $("#Item_name").append('<option value="' + state.Value + '">' +
+         //                        state.Text + '</option>');
+         //                   // here we are adding option for States
+
+         //               });
+         //           },
+         //           error: function (ex) {
+         //               alert('Failed to retrieve states.' + ex);
+         //           }
+         //       });
+         //       return false;
+         //   })
+         //});
+        $(document).ready(function () {
+    
+            //Dropdownlist Selectedchange event
+            $("#item_category").change(function () {
+                $("#Brand").empty();
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetBrand")', // we are calling json method
+
+                dataType: 'json',
+
+                data: { id: $("#item_category").val() },
+                // here we are get value of selected country and passing same value
+                // as inputto json method GetStates.
+
+                success: function (states) {
+                    // states contains the JSON formatted list
+                    // of states passed from the controller
+
+                    $.each(states, function (i, state) {
+                        $("#Brand").append('<option value="' + state.Value + '">' +
+                             state.Text + '</option>');
+                        // here we are adding option for States
+
+                    });
+                },
+                error: function (ex) {
+                    alert('Failed to retrieve states.' + ex);
+                }
+            });
+            return false;
+        })
+         });
+    $(function () {
+        $("#item_category").on("change", function (e) {
+            var ddlvalue = $(this).val();
+            if (ddlvalue == '1') {
+               // $("#typediv").css("display", "block");
+               // $("#typediv1").css("display", "block");
+                $("#branddiv").css("display", "block");
+                $("#branddiv1").css("display", "block");
+                //$("#servdiv").css("display", "none");
+                $("#itemdiv").css("display", "block");
+            }
+            else if (ddlvalue == '4') {
+              //  $("#typediv").css("display", "none");
+              //  $("#typediv1").css("display", "none");
+                $("#branddiv").css("display", "none");
+                $("#branddiv1").css("display", "none");
+               // $("#servdiv").css("display", "block");
+                $("#itemdiv").css("display", "none");
+            }
+            else {
+              //  $("#typediv").css("display", "none");
+              //  $("#typediv1").css("display", "none");
+                $("#branddiv").css("display", "block");
+                $("#branddiv1").css("display", "block");
+                $("#itemdiv").css("display", "block");
+                //$("#servdiv").css("display", "none");
+            }
+        });
+    });
+        //Date Picker
+        $(function () {
+            $('.datepicker').datepicker({
+                dateFormat: 'mm-dd-yy'
+            });
+        });
+
+        $(document).ready(function () {
+            var orderItems = [];
+            var iname = '';
+            var ino = '';
+            //Add button click function
+            $('#add').click(function () {
+
+               // ino =
+                    getItemDetails();
+              
+                //if ($('#Service_name').val().trim() == '') {
+                //    iname = $('#Item_name').val();
+                //}
+                //else if ($('#Item_name').val().trim() == '') {
+                //    iname = $('#Service_name').val();
+                    
+                //}
+                //else
+                //{
+                    iname = $('#Item_name').val();
+                   
+                //}
+
+                
+                //Check validation of order item
+                var isValidItem = true;
+                if ($('#Item_no').val().trim() == '') {
+                   // alert("t" + $('#Item_no').val());
+                    //$('#Item_no').siblings('span.error').css('visibility', 'visible');
+                }
+                else {
+                   // alert("t"+$('#Item_no').val());
+                }
+                if ($('#Item_name').val().trim() == '') {
+                   // isValidItem = false;
+                    $('#Item_name').siblings('span.error').css('visibility', 'visible');
+                }
+                else {
+                    $('#Item_name').siblings('span.error').css('visibility', 'hidden');
+                   // iname = $('#Item_name').val();
+                }
+
+                //if (!($('#qtyordered').val().trim() != '' && !isNaN($('#qtyordered').val().trim()))) {
+                //    isValidItem = false;
+                //    $('#qtyordered').siblings('span.error').css('visibility', 'visible');
+                //}
+                //else {
+                //    $('#qtyordered').siblings('span.error').css('visibility', 'hidden');
+                //}
+
+                if (!($('#qtyreceived').val().trim() != '' && !isNaN($('#qtyreceived').val().trim()))) {
+                    isValidItem = false;
+                    $('#qtyreceived').siblings('span.error').css('visibility', 'visible');
+                }
+                else {
+                    $('#qtyreceived').siblings('span.error').css('visibility', 'hidden');
+                }
+
+                if (!($('#uprice').val().trim() != '' && !isNaN($('#uprice').val().trim()))) {
+                    isValidItem = false;
+                    $('#uprice').siblings('span.error').css('visibility', 'visible');
+                }
+                else {
+                    $('#uprice').siblings('span.error').css('visibility', 'hidden');
+                }
+                //if (!($('#expdate').val().trim() != '' && !isNaN($('#expdate').val().trim()))) {
+                //    isValidItem = false;
+                //    $('#expdate').siblings('span.error').css('visibility', 'visible');
+                //}
+                //else {
+                //    $('#expdate').siblings('span.error').css('visibility', 'hidden');
+                //}
+
+                //Add item to list if valid
+                if (isValidItem) {
+                    orderItems.push({
+                       // ItemCategory: $('#item_category').find('option:selected').text(),
+                       // ItemType:$('#item_type').find('option:selected').text(),
+                       // ItemBrand: $('#Brand').find('option:selected').text(),
+                        //ItemName: $('#Item_name').val().trim(),
+                        ItemName: iname.trim(),
+                        item_no: ino.trim(),
+                        batch_code: $('#batchno').val().trim(),
+                        //qty_ordered: parseInt($('#qtyordered').val().trim()),
+                        qty_received: parseInt($('#qtyreceived').val().trim()),
+                        unit_price: parseFloat($('#uprice').val().trim()),
+                        runit_price: parseFloat($('#ruprice').val().trim()),
+                        expiry_date: $('#expirydate').val().trim(),
+                        total: parseInt($('#qtyreceived').val().trim()) * parseFloat($('#uprice').val().trim())
+                    });
+
+                    //Clear fields
+                   // $('#Item_name').val('').focus();
+                    $('#qtyreceived,#uprice,#expirydate,#batchno').val('');
+                    ino = '';
+
+                }
+                //populate order items
+                GeneratedItemsTable();
+
+            });
+            //Save button click function
+            $('#submit').click(function () {
+                //validation of order
+               // alert('niha');
+                var isAllValid = true;
+                var rpupdate = false;
+                if (orderItems.length == 0) {
+                    $('#orderItems').html('<span style="color:red;">Please add order items</span>');
+                    isAllValid = false;
+                }
+
+                //if ($('#pono').val().trim() == '') {
+                //    $('#pono').siblings('span.error').css('visibility', 'visible');
+                //    isAllValid = false;
+                //}
+                //else {
+                //    $('#pono').siblings('span.error').css('visibility', 'hidden');
+                //}
+
+                if ($('#invoice_no').val().trim() == '') {
+                    alert($('#invoice_no').val());
+                    $('#invoice_no').siblings('span.error').css('visibility', 'visible');
+                    isAllValid = false;
+                }
+                else {
+                    $('#invoice_no').siblings('span.error').css('visibility', 'hidden');
+                }
+
+                if ($('#total_amount').val().trim() == '') {
+                    alert($('#invoice_no').val());
+                    $('#total_amount').siblings('span.error').css('visibility', 'visible');
+                    isAllValid = false;
+                }
+                else {
+                    $('#total_amount').siblings('span.error').css('visibility', 'hidden');
+                }
+
+                if ($('#grndate').val().trim() == '') {
+                    $('#grndate').siblings('span.error').css('visibility', 'visible');
+                    isAllValid = false;
+                }
+                else {
+                    $('#grndate').siblings('span.error').css('visibility', 'hidden');
+                }
+
+                if ($('#goodreceived_date').val().trim() == '') {
+                    $('#goodreceived_date').siblings('span.error').css('visibility', 'visible');
+                    isAllValid = false;
+                }
+                else {
+                    $('#goodreceived_date').siblings('span.error').css('visibility', 'hidden');
+                }
+                if ($('#vendor_id').val().trim() == '') {
+                    alert($('#invoice_no').val());
+                    $('#vendor_id').siblings('span.error').css('visibility', 'visible');
+                    isAllValid = false;
+                }
+                else {
+                    $('#vendor_id').siblings('span.error').css('visibility', 'hidden');
+                }
+
+                if ($('#updaterprice').prop('checked')) {
+                    alert("Retail price of these drugs will update.");
+                    rpupdate = true;
+                }
+                else {
+                    rpupdate = false;
+                }
+              //  alert(isAllValid);
+                //Save if valid
+                if (isAllValid) {
+                    var data = {
+                        po_no: $('#pono').val().trim(),
+                        invoice_no: $('#invoice_no').val().trim(),
+                        total_amount: $('#total_amount').val().trim(),
+                        grn_date: $('#grndate').val().trim(),
+                        goodreceived_date: $('#goodreceived_date').val().trim(),
+                        vendor_id: $('#vendor_id').val().trim(),
+                        priceupdate: rpupdate,
+                        GRNItemDetails: orderItems
+                    }
+
+                    $(this).val('Please wait...');
+                   
+                    $.ajax({
+                        url: '/Stock/SaveGRN',
+                        type: "POST",
+                        data: JSON.stringify(data),
+                        dataType: "JSON",
+                        contentType: "application/json",
+                        success: function (d) {
+                            //check is successfully save to database 
+                            if (d.status == true) {
+                                //will send status from server side
+                                alert('Successfully done.');
+                                //clear form
+                                orderItems = [];
+                                $('#pono').val('');
+                                $('#invoice_no').val('');
+                                $('#grndate').val('');
+                                $('#goodreceived_date').val('');
+                                $('#vendor_id').val('');
+                                $('#orderItems').empty();
+                                $('#total_amount').val('');
+
+                                var sid = d.grn_no;
+                                var iurl = "/Stock/ViewGRN?grnno=" + sid;
+                                window.location.href = iurl;
+                               // document.open("~/ItemSale/ViewInvoice.cshtml");
+                            }
+                            else {
+                                alert('Error occured.');
+                            }
+                            $('#submit').val('Save');
+                        },
+                        error: function () {
+                            alert('Error. Please try again.');
+                            $('#submit').val('Save');
+                        }
+                    });
+                }
+
+            });
+            //function for show added items in table
+            function GeneratedItemsTable() {
+                if (orderItems.length > 0) {
+                    var gtot = 0.0;
+                    var $table = $('<table/>');
+                    //   $table.append('<thead><tr><th>Type</th><th>Brand</th><th>Item</th><th>Quantity</th><th>Rate</th><th>Total</th></tr></thead>');
+                    $table.append('<thead><tr><th>Item Code</th><th>Item</th><th>Batch Code</th><th>Exp Date</th><th>Qty Received</th><th>Unit Price</th><th>Total</th><th></th></tr></thead>');
+
+                    var $tbody = $('<tbody/>');
+                    $.each(orderItems, function (i, val) {
+                        var $row = $('<tr/>');
+                        $row.append($('<td/>').html(val.item_no));
+                        // $row.append($('<td/>').html(val.ItemCategory + ' ' + val.ItemType + ' ' + val.ItemBrand + ' ' + val.ItemName));
+                        $row.append($('<td/>').html(val.ItemName));
+                        //  $row.append($('<td/>').html(val.ItemBrand));
+                        //$row.append($('<td/>').html(val.ItemName));
+                        //  $row.append($('<td/>').html(val.qty_ordered));
+                        $row.append($('<td/>').html(val.batch_code));
+                        $row.append($('<td/>').html(val.expiry_date));
+                        $row.append($('<td/>').html(val.qty_received));
+                        $row.append($('<td/>').html(val.unit_price.toFixed(2)));
+                        $row.append($('<td/>').html(val.total.toFixed(2)));
+                        // $row.append($('<td/>').html('<a href="#" id="delete" itemno='+val.item_no+'>delete</a>'));
+                        $row.append($('<td/>').html('<input type="button" class="delete" itemno=' + val.item_no + ' value="Delete" />'));
+                        gtot = gtot + parseFloat(val.total);
+                        $tbody.append($row);
+                    });
+
+
+
+                    var $lrow = $('<tr/>');
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html(' '));
+                    //$lrow.append($('<td/>').html(' '));
+                    $lrow.append($('<td/>').html('Grand Total'));
+                    $lrow.append($('<td/>').html(gtot.toFixed(2)));
+                    $lrow.append($('<td/>').html(' '));
+                    $tbody.append($lrow);
+                    $table.append($tbody);
+                    $('#orderItems').html($table);
+                 //   $("#item_category").val("");
+                    //$("#item_type").val("");
+                  //  $("#Brand").val("");
+                    $("#Item_name").val("");
+                    $("#batch_code").val("");
+                    $("#expiry_date").val("");
+                    $("#Item_no").val("");
+                    $("#Item_name").val("");
+                    $("#itemcode").val("");
+                    //$("#Service_name").val("");
+                    ino = "";
+                    iname = "";
+                } else {
+                    $('#orderItems').empty();
+
+                }
+
+
+                $('.delete').click(function (e) {
+                    
+                     var ino = $(this).attr('itemno');
+                    //function removeFromArray() {
+                     
+                     
+                     $.each(orderItems, function (i, val) {
+                       
+                         if (val.item_no == ino) {
+                            
+                             var idx = orderItems.indexOf(val);
+                        
+                             orderItems.splice(idx, 1);
+                    
+                         }
+
+                     });
+                                       
+                    GeneratedItemsTable();
+                    // }
+                    return false;
+                });
+
+
+            }
+
+
+
+            function getItemDetails() {
+               // var item_no = null;
+
+                @* if ($('#Item_name').val().trim() == '') {
+                    $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("GetServiceNo")', // we are calling json method
+                        async: false,
+                        dataType: 'json',
+
+                        data: {
+                            iname: $("#Service_name").val()
+                        },*@
+                        // here we are get value of selected country and passing same value
+                        // as inputto json method GetStates.
+
+                        //success: function (states) {
+                        //    $.each(states, function (i, state) {
+                        //        // $("#service_no").val(state.Value);
+                        //        ino = state.Value;
+                        //        // here we are adding option for States
+
+                        //    });
+                            // states contains the JSON formatted list
+                            // of states passed from the controller
+
+                            //$.each(states, function (i, state) {
+                            // $("#Item_no").val(state);
+                            // here we are adding option for States
+
+                            //});
+                //        },
+                //        error: function (ex) {
+                //            alert('Failed to retrieve states.' + ex);
+                //        }
+                //    });
+                //} else {
+                    $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("GetItemNo")', // we are calling json method
+                        async: false,
+                        dataType: 'json',
+
+                        data: {
+                            id: $("#item_category").val(),
+                           // tid: $("#item_type").val(),
+                            bid: $("#Brand").val(),
+                            iname: $("#Item_name").val()
+                        },
+                        // here we are get value of selected country and passing same value
+                        // as inputto json method GetStates.
+
+                        success: function (states) {
+                            $.each(states, function (i, state) {
+                                //$("#Item_no").val(state.Value);
+                                ino = state.Value;
+                                
+                                // here we are adding option for States
+
+                            });
+                            // states contains the JSON formatted list
+                            // of states passed from the controller
+
+                            //$.each(states, function (i, state) {
+                            // $("#Item_no").val(state);
+                            // here we are adding option for States
+
+                            //});
+                        },
+                        error: function (ex) {
+                            alert('Failed to retrieve states.' + ex);
+
+                        }
+                    });
+
+                 //}
+          
+                //return item_no;
+            }
+
+
+        });
+
+    </script>
+}
+ 

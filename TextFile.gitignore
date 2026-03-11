@@ -1,0 +1,14 @@
+# Build Folders
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.ilk
+*.log
+
+# VS Code
+.vscode/
+
+# Visual Studio
+.vs/

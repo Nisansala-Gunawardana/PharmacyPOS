@@ -1,0 +1,126 @@
+﻿@model PharmacyPOS.tblStore
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+     .lblfcolor
+    {
+        color:GrayText;
+        /*font-size:medium;*/
+    }
+</style>
+
+<section class="content" style="padding-top:10px;">
+   
+          <div class="row" >
+        <div class="col-md-12">
+          <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading">
+                 <h4 class="box-title">Stores</h4>
+            </div>
+    
+            <div class="panel-body" >
+             <div  class="panel-group">
+
+        <form role="form">
+            <div class="box-body">
+             <div class="container-fluid">
+         <div class="row">
+        <div class="col-xs-12 col-md-8" style="padding-left:30px;"> <h4 class="box-title" style="height:1px;font-weight:bold;color:darkgray">Stores Details</h4></div>
+       @* <div class="col-xs-6 col-md-4"> </div>*@
+        </div>
+        <hr class="divider"  />
+     
+                  <div class="form-group" style="padding-left:50px;">
+         <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.st_location,"Location :", new {@class="lblfcolor" })
+          </div>
+        <div  class="col-xs-3 ">   @Html.DisplayFor(model => model.st_location) 
+          </div>
+        
+        </div>
+                 </div>
+                
+       @*   <hr class="divider" />*@
+         <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">   @Html.LabelFor(model => model.st_name, "Name :", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-6 ">      @Html.DisplayFor(model => model.st_name) 
+          </div>
+                    
+        </div>
+        </div>
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+        <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.st_fromdate,"From Date :", new {@class="lblfcolor" })</div>
+        <div class="col-xs-3 ">   @Html.DisplayFor(model => model.st_fromdate) 
+           </div>
+        
+        
+        </div>
+        </div>
+   
+        <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.st_todate,"To Date :", new {@class="lblfcolor" })</div>
+        <div class="col-md-3">  @Html.DisplayFor(model => model.st_todate) 
+            </div>
+        </div>
+        </div>
+
+                  <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.st_status,"Status :", new {@class="lblfcolor" })</div>
+        <div class="col-md-3">  @Html.DisplayFor(model => model.st_status) 
+            </div>
+        </div>
+        </div>
+
+                   <div class="form-group" style="padding-left:50px;">
+        <div class="row">
+         <div class="col-xs-4 col-md-2" style="text-align:right;">    @Html.LabelFor(model => model.remarks,"Remark :", new {@class="lblfcolor" })</div>
+        <div class="col-md-3">  @Html.DisplayFor(model => model.remarks) 
+            </div>
+        </div>
+        </div>
+     
+        </div>
+        <div class="box-footer">
+        <p style="padding-left:200px;">
+              <a href="#" > @Html.ActionLink("  Edit   ", "Edit", "Stores",  new {  id=Model.st_id }, new {@class="btn btn-primary " })</a>
+              <a href="#" > @Html.ActionLink("  Back   ", "Index", "Stores", null, new {@class="btn btn-primary " })</a>
+     
+        </p>
+           </div>
+                 </div>
+              
+            </form>
+      </div>
+     </div>
+    </div>
+    </div>
+   </div>
+  </section>
+
+

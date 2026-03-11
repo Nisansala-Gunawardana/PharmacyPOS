@@ -1,0 +1,70 @@
+﻿
+@model IEnumerable<PharmacyPOS.Models.SalesItemServicesReport>
+@{
+    ViewBag.Title = "GetSalesDetails";
+    Layout = "";
+}
+
+<h2>GetSalesDetails</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.item_category)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.item_brand)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.salecount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.saletotal)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.brand)
+        </th>
+         <th>
+            @Html.DisplayNameFor(model => model.category)
+        </th>
+         <th>
+            @Html.DisplayNameFor(model => model.sale_date)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.item_category)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.item_brand)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.salecount)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.saletotal)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.brand)
+        </td>
+         <td>
+            @Html.DisplayFor(modelItem => item.category)
+        </td>
+         <td>
+            @Html.DisplayFor(modelItem => item.sale_date)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+        </td>
+    </tr>
+}
+
+</table>

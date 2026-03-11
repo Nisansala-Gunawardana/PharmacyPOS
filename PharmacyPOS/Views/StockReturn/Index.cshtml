@@ -1,0 +1,164 @@
+﻿@model IEnumerable<PharmacyPOS.tblCreditNote>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+</style>
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+    <div class="col-md-12">
+        <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading ">
+                <h4 class="box-title pull-left hidden-xs">Return/Dispose Notes</h4>
+                <div align="right">
+                    @*<a href="#">*@ @Html.ActionLink(" ", "Create", "StockReturn", null, new { @class = "addlink" })@*</a>*@
+                    @* <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30"  /></a>
+                    *@
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="panel-group">
+                    Manage all Return Note details in your organization.
+                </div>
+                <div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                        @using (Html.BeginForm("Search", "StockReturn", FormMethod.Get))
+                        {
+                            <b>Search by:</b>@Html.TextBox("search");<input type="submit" value="Search" />
+                        }
+                    </div>
+                </div>
+                <div class="panel-group">
+                    <table class="table table-hover">
+                        <tr>
+                            @* <th  style="background:#6cc1fc">
+                                    @Html.DisplayNameFor(model => model.vendor_id)
+                                </th>
+                                <th  style="background:#6cc1fc">
+                                    @Html.DisplayNameFor(model => model.category_id)
+                                </th>
+                                <th  style="background:#6cc1fc">
+                                    @Html.DisplayNameFor(model => model.item_no)
+                                </th>
+                                <th  style="background:#6cc1fc">
+                                    @Html.DisplayNameFor(model => model.item_type)
+                                </th>*@
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Return Note ID")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Returned Date")
+                            </th>
+                            <th style="background:#1c4966;color: #fcfafa;">
+                                @Html.DisplayName("Remark")
+                            </th>
+                            @*<th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Address")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("TelePhone")
+                            </th>*@
+                            @* <th  style="background:#6cc1fc">
+                                    @Html.DisplayNameFor(model => model.mobile)
+                                </th>*@
+                            @*  <th  style="background:#6cc1fc">
+                                    @Html.DisplayNameFor(model => model.fax)
+                                </th>*@
+                            @*<th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("E-Mail")
+                            </th>*@
+                            @* <th  style="background:#6cc1fc">
+                                    @Html.DisplayNameFor(model => model.vat_regno)
+                                </th>*@
+                            @* <th  style="background:#6cc1fc">
+                                    @Html.DisplayNameFor(model => model.description)
+                                </th>
+                                <th  style="background:#6cc1fc">
+                                    @Html.DisplayNameFor(model => model.v_status)
+                                </th>*@
+                            <th style="background:#1c4966; color: #fcfafa;"></th>
+                        </tr>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                @*<td>
+                                        @Html.DisplayFor(modelItem => item.vendor_id)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.category_id)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.item_no)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.item_type)
+                                    </td>*@
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.return_id)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.returned_date)
+                                </td>
+                                @* <td>
+                                        @Html.DisplayFor(modelItem => item.contact_person)
+                                    </td>*@
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.remarks)
+                                </td>
+                                @*<td>
+                                    @Html.DisplayFor(modelItem => item.phone)
+                                </td>*@
+                                @* <td>
+                                        @Html.DisplayFor(modelItem => item.mobile)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.fax)
+                                    </td>*@
+                                @*<td>
+                                    @Html.DisplayFor(modelItem => item.email)
+                                </td>*@
+                                @*  <td>
+                                        @Html.DisplayFor(modelItem => item.vat_regno)
+                                    </td>*@
+                                @* <td>
+                                        @Html.DisplayFor(modelItem => item.description)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.v_status)
+                                    </td>*@
+                                <td>
+                                    @*@Html.ActionLink(" ", "Edit", new { id = item.return_id }, new { @class = "glyphicon glyphicon-edit", title = "Edit" }) |*@
+                                    @Html.ActionLink(" ", "ViewStockReturn", new { return_id = item.return_id }, new { @class = "glyphicon glyphicon-list-alt", title = "View" })  @*|
+                                        @Html.ActionLink(" ", "Delete", new { id=item.rep_id},new {@class= "glyphicon glyphicon-trash",title="Delete" })*@
+                                </td>
+                            </tr>
+                        }
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

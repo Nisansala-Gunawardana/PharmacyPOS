@@ -1,0 +1,320 @@
+﻿@*@model List<PharmacyPOS.Models.ItemStock>*@
+@*@model IEnumerable<Bar.Models.ItemStock>*@
+@*@model PagedList.IPagedList<Bar.Models.ItemStock>*@
+@model PagedList.IPagedList<PharmacyPOS.Models.ItemStock>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "SearchStock";
+    var grid = new WebGrid(canPage: false, rowsPerPage: 10);
+    grid.Bind(source: Model, rowCount: ViewBag.TotalRows, autoSortAndPage: false);
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+
+    .mainpanel {
+        margin-left: 230px;
+        min-height: 636px;
+        padding: 20px;
+        padding-top: 20px;
+        padding-right: 20px;
+        padding-bottom: 20px;
+        padding-left: 20px;
+    }
+
+    .info th {
+        background: #1c4966 !important;
+        /* #A2B9D1*/
+    }
+
+        .info th a {
+            color: #fcfafa;
+            font-weight: normal;
+        }
+
+
+    #pager a {
+        background: #1c4966;
+        color: #fcfafa;
+        text-decoration: none;
+    }
+
+        #pager a:hover {
+            background: green;
+            color: #fcfafa;
+            text-decoration: underline;
+        }
+</style>
+@*<link rel="stylesheet" href="~/Content/bootstrap/css/bootstrap.min.css">*@
+
+@*@Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/jqueryui")
+    @Scripts.Render("~/bundles/jquerymigrate")*@
+<section class="content" style="padding-top:10px;">
+
+    <div class="row">
+        <div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+            <div class="col-md-12">
+                <div class="panel panel-default" style="padding-top:0px;">
+                    <div class="panel-heading ">
+                        <h4 class="box-title pull-left hidden-xs">Search Stock</h4>
+                        <div align="right" style="height:30px;">
+                            @* <a href="#"> @Html.ActionLink(" ", "Create", "Brand", null, new { @class="addlink"})@*</a>*@
+                            <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30" /></a>
+
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="panel-group">
+
+                        </div>
+                        <div class="panel-group">
+                            <div id="searchdiv" class="collapse out">
+                                @*@using (Html.BeginForm("SearchStock", "Stock", FormMethod.Get))
+                                    {
+                                        <b>Search by:</b>@Html.DropDownList("item_brand",ViewData["brand"] as SelectList,"--Select Brand--",new { @class = "form-control", @id = "item_brand",style = "width:150px", });@Html.TextBox("search");<input type="submit" value="Search" />*@
+                                @using (Html.BeginForm("SearchStock", "Stock", FormMethod.Get, new { @class = "navbar-form navbar-left" }))
+                                {
+                                <div class="form-group">
+                                    @*<input type="text" name="search" value="@ViewBag.search" class="form-control" placeholder="search" id="search" />*@
+                                    @Html.TextBox("Item_name", null, new { @class = "form-control", @id = "Item_name" })
+                                </div>
+                                    <button type="submit" value="Search" class="btn btn-success">Search</button>
+                                }
+                            </div>
+                        </div>
+                        <div class="panel-group">
+                            @grid.GetHtml(
+                            htmlAttributes: new { id = "stockgrid" },
+                          tableStyle: "table table-responsive table-bordered",
+                          headerStyle: "info",
+                           rowStyle: "gridrow",
+                         //  footerStyle: "table-pager",
+                          columns: grid.Columns(
+                             grid.Column(columnName:"itemno", header: "Item Code"),
+                              grid.Column(columnName:"itemcategory", header: "Item Category"),
+                            //  grid.Column(columnName: "itembrand", header: "Brand"),
+                              //grid.Column(columnName: "sale_date", header: "Sale Date",format: item => ((item.sale_date == null) ? "" : item.sale_date.ToString("MM/dd/yyyy"))),
+                              grid.Column(columnName:"itemname", header: "Item Name"),
+                              grid.Column(columnName:"onhand", header: "Stock In Hand")
+                              //grid.Column(columnName:"", header: "",format: @item => Html.DropDownList("value", new SelectList(new[]{new SelectListItem { Text = "Details", Value = Url.Action("ViewInvoice", "ItemSale",new {  saleid=item.sales_id}) },new SelectListItem { Text = "Payments", Value = Url.Action("PaymentDetails", "ItemSale",new {  saleid=item.sales_id}) },new SelectListItem { Text = "Returns", Value = Url.Action("ItemReturnDetails", "ItemSale",new {  saleid=item.sales_id}) }}, "Value", "Text"),"Action",new { id = "urlddl",@class = "form-control" }))
+
+                             )
+                      )
+                            <div id="paging" style="text-align:center">
+                                Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)
+                                of @Model.PageCount
+                                @Html.PagedListPager(Model, page => Url.Action("SearchStock", new { page }))
+                            </div>
+                            @*<div class="row">
+                                <div class="col-sm-6" id="pager">
+
+                                    grid.PagerList(mode: WebGridPagerModes.All, paginationStyle: "pagination pagination-small pagination-right")
+                                        @grid.Pager(WebGridPagerModes.All)
+                                        </div>
+                                    </div>*@
+
+                            @*@Html.Hidden("dir", grid.SortDirection)
+                                @Html.Hidden("col", grid.SortColumn)*@
+
+
+
+                        </div>
+                        @*          <div  class="panel-group">
+                            <table class="table table-hover">
+                            <tr>*@
+                        @* <th>
+                                @Html.DisplayNameFor(model => model.brandId)
+                            </th>*@
+                        @*    <th style="background:#6cc1fc">
+                                @Html.DisplayName("Item Group")
+                            </th>
+                             <th style="background:#6cc1fc">
+                                @Html.DisplayName("Item Category")
+                            </th>
+                            <th style="background:#6cc1fc">
+                                @Html.DisplayName("Brand")
+                            </th>
+                            <th style="background:#6cc1fc">
+                                @Html.DisplayName("Item Name")
+                            </th>
+                            <th style="background:#6cc1fc">
+                                @Html.DisplayName("Stock In Hand")
+                            </th>*@
+                        @* <th style="background:#6cc1fc">
+                                 @Html.DisplayName("Qty Received")
+                            </th>*@
+                        @*    </tr>
+
+                            @foreach (var item in Model) {
+                                <tr>*@
+                        @* <td>
+                                @Html.DisplayFor(modelItem => item.brandId)
+                            </td>*@
+                        @*     <td>
+                            @Html.DisplayFor(modelItem => item.itemgroup)
+                              @Html.HiddenFor(modelItem => item.itemno, new { @id="itemno"})*@
+                        @*   </td>
+                              <td>
+                                @Html.DisplayFor(modelItem => item.itemcategory)
+                            </td>
+                             <td>
+                                @Html.DisplayFor(modelItem => item.itembrand)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.itemname)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.onhand)
+                                @Html.HiddenFor(modelItem => item.onhand, new { @id="onhand"})
+                            </td>*@
+                        @*<td>
+                                @Html.TextBoxFor(modelItem => item.count)
+                            </td>*@
+                        @* <td>
+                            @Html.ActionLink("Edit", "AddEditRecord", new { id = item.itemno }, new { @class = "editDialog" }) *@
+                        @*<button class="editDialog">Edit</button>*@
+                        @*  @Html.ActionLink("Details", "Details", new { id=item.itemno})
+                            @Html.ActionLink("Delete", "Delete", new { id=item.itemno })*@
+                        @*</td>*@
+                        @*    </tr>
+                            }*@
+                        @* <tr>
+                                <td style="text-align:center;padding-left:200px;">
+                                    <input type="submit" value="save" class="btn btn-primary" />
+                                </td>
+                            </tr>*@
+
+                        @*</table><br />*@
+                        @*<div id="paging" style="text-align:center">
+                               Page @(Model.PageCount< Model.PageNumber ?0:Model.PageNumber)
+                                 of @Model.PageCount
+                                @Html.PagedListPager(Model,page => Url.Action("SearchStock",new{page}))
+                            </div>*@
+
+                        @*                  <div id="dialog-edit" style="display: none">
+                               </div>
+
+
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@*<script src="~/Scripts/jquery-3.5.1.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>*@
+
+@*<script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<script src="~/Content/bootstrap/js/bootstrap.min.js"></script>
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/jqueryui")*@
+<script>
+        //$(function () {
+        //    try {
+        //        var dir = $('#dir').val();
+        //        var col = $('#col').val();
+        //        var header = $("th a[href*=" + col + "]");
+        //        if (dir == "Ascending") {
+        //            header.text(header.text() + "  ▲")
+        //        }
+        //        if (dir == "Descending") {
+        //            header.text(header.text() + "  ▼");
+        //        }
+
+        //    } catch (e) {
+
+        //    }
+        //})
+
+    //    $(function () {
+    //        $('#urlddl').change(function () {
+    //            var url = $(this).val();
+    //            if (url != null && url != '') {
+    //                window.location.href = url;
+    //            }
+    //        });
+    //});
+
+    $(document).ready(function () {
+
+        $("#Item_name").autocomplete({
+
+             source: function (request, response) {
+                
+                    $.ajax({
+                        url: '@Url.Action("AutoCompleteItem")',
+                        async: false,
+                        dataType: "json",
+                        data: {
+                            // id: $("#item_category").val(),
+                            //  tid: $("#item_type").val(),
+                            // bid: $("#Brand").val(),
+                            term: request.term
+                        },
+                        success: function (data) {
+
+                            response(data);
+                            // $("#unitprice").val(data.unit_price);
+                        }
+                    });
+                },
+                //select: function (e, ui) {
+                    //alert(ui.item.value);
+                    @*$.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("GetItemNo")', // we are calling json method
+                        async: false,
+                        dataType: 'json',
+
+                        data: {
+
+                            iname: ui.item.value
+                        },*@
+                        // here we are get value of selected country and passing same value
+                        // as inputto json method GetStates.
+
+                        //success: function (data) {
+
+                        //    $("#Item_no").val(data.ino);
+                        //    $("#uprice").val(data.rate);
+                        //    $("#stock").val(data.stock);
+                        //    $("#unitprice").val(data.rate);
+                        //    document.getElementById("quantity").focus();
+                        //},
+                        //error: function (ex) {
+                        //    alert('Failed to retrieve states.' + ex);
+
+                        //}
+                    //});
+                //}
+            });
+
+
+        });
+
+</script>
+
+

@@ -1,0 +1,225 @@
+﻿
+
+@model PharmacyPOS.Models.ItemStock
+<style>
+    .addlink {
+    height: 30px; 
+    width: 30px;
+    background: url('../Content/dist/img/61122_154000_add.png') no-repeat; 
+    display: inline-block;
+   vertical-align:top;
+   padding-right:40px;
+
+    }
+
+    .sortlink {
+     height: 16px; 
+    width: 16px;
+    background: url('../Content/dist/img/bs-default3.png') no-repeat; 
+    display: inline-block;
+    vertical-align:top;
+    text-align:right;
+    padding-left:20px;
+    }
+     .lblfcolor
+    {
+        color:GrayText;
+        /*font-size:medium;*/
+    }
+</style>
+@*@Scripts.Render("~/Scripts/jquery.unobtrusive-ajax.min.js")
+        @Scripts.Render("~/Scripts/jquery.unobtrusive-ajax.js")
+       @Scripts.Render("~/Scripts/jquery-migrate-1.2.1.js")*@
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/jqueryui")
+@Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/jquerymigrate")
+
+
+@* @using (Ajax.BeginForm("AddEditRecord", "Stock", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "dialog-edit"})) *@
+@using (Ajax.BeginForm("AddEditRecord", "Stock", null, new AjaxOptions { HttpMethod = "post", InsertionMode = InsertionMode.Replace, LoadingElementId = "progress", UpdateTargetId = "dialog-edit" }))
+{
+
+    @Html.ValidationSummary(true)
+
+ 
+
+   @* <fieldset>
+
+        <legend>Student</legend>
+
+        @if (ViewBag.IsUpdate == true)
+
+        {
+
+            @Html.HiddenFor(model => model.itemno)
+
+        }
+
+        <div class="editor-label">
+          
+            @Html.LabelFor(model => model.itemgroup)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.DisplayFor(model => model.itemgroup)
+
+        
+
+        </div>
+
+        <div class="editor-label">
+
+            @Html.LabelFor(model => model.itemcategory)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.DisplayFor(model => model.itemcategory)
+
+       
+
+        </div>
+
+        <div class="editor-label">
+
+            @Html.LabelFor(model => model.itemname)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.DisplayFor(model => model.itemname)
+
+        
+
+        </div>
+
+        <div class="editor-label">
+
+            @Html.LabelFor(model => model.onhand)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.DisplayFor(model => model.onhand)
+
+      
+
+        </div>
+         <div class="editor-label">
+
+            @Html.LabelFor(model => model.count)
+
+        </div>
+
+        <div class="editor-field">
+
+            @Html.EditorFor(model => model.count)
+
+            @Html.ValidationMessageFor(model => model.count)
+
+        </div>
+
+        <p>
+
+            @if (ViewBag.IsUpdate == true)
+
+            {
+
+                <input type="submit" value="Update" id="btnUpdate" name="cmd" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" />
+
+            }
+
+            else
+
+            {
+
+                <input type="submit" value="Save" id="btnSave" name="cmd" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" />
+
+            }
+
+            <input type="button" value="Cancel" id="btncancel" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" />
+
+        </p>
+
+    </fieldset>*@
+    
+      <div class="box-body">
+             <div class="container-fluid">
+        @* <div class="row">
+        <div class="col-xs-4 col-md-6" style="padding-left:5px;"> <h4 class="box-title" style="height:1px;font-weight:bold;color:darkgray">Stock Details</h4></div>*@
+       @* <div class="col-xs-6 col-md-4"> </div>*@
+       @* </div>
+        <hr class="divider"  />*@
+      @if (ViewBag.IsUpdate == true)
+
+        {
+
+            @Html.HiddenFor(model => model.itemno)
+
+        }
+                  <div class="form-group" style="padding-left:1px;">
+         <div class="row">
+        <div class="col-xs-8 col-md-4" style="text-align:right;">   @Html.LabelFor(model => model.itemgroup,"Group", new {@class="lblfcolor" })
+          </div>
+        <div  class="col-xs-8 ">   @Html.DisplayFor(model => model.itemgroup) 
+          </div>
+        
+        </div>
+                 </div>
+                
+       @*   <hr class="divider" />*@
+         <div class="form-group" style="padding-left:1px;">
+        <div class="row">
+        <div class="col-xs-10 col-md-4" style="text-align:right;">   @Html.LabelFor(model => model.itemcategory, "Category", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-2 ">      @Html.DisplayFor(model => model.itemcategory) 
+          </div>
+                    
+        </div>
+        </div>
+        <div class="form-group" style="padding-left:1px;">
+        <div class="row">
+        <div class="col-xs-10 col-md-4" style="text-align:right;">   @Html.LabelFor(model => model.itemname, "Item Name", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-2 ">      @Html.DisplayFor(model => model.itemname) 
+          </div>
+                    
+        </div>
+        </div>
+        <div class="form-group" style="padding-left:1px;">
+        <div class="row">
+        <div class="col-xs-10 col-md-4" style="text-align:right;">   @Html.LabelFor(model => model.onhand, "Stock in Hand", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-2 ">     @Html.HiddenFor(model => model.onhand)
+               @Html.DisplayFor(model => model.onhand) 
+          </div>
+                    
+        </div>
+        </div>
+     <div class="form-group" style="padding-left:1px;">
+        <div class="row">
+        <div class="col-xs-10 col-md-4" style="text-align:right;">   @Html.LabelFor(model => model.count, "Qty Received", new {@class="lblfcolor" })</div>
+        <div  class="col-xs-2 ">     @Html.TextBoxFor(model => model.count)
+
+            @Html.ValidationMessageFor(model => model.count)
+          </div>
+                    
+        </div>
+        </div>
+     
+        </div>
+        <div class="box-footer">
+        <p style="padding-left:100px;">
+            
+               <input type="submit" id="Save" value="Save" class="btn btn-primary" />
+              <a href="#" > @Html.ActionLink("  Cancel   ", "Index", "Stock", null, new {@class="btn btn-primary " })</a>
+     
+        </p>
+           </div>
+                 </div>
+
+}

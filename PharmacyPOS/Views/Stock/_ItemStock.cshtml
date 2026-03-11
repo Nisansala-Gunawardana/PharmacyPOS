@@ -1,0 +1,149 @@
+﻿@model PagedList.IPagedList<PharmacyPOS.Models.ItemStock>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "StockDetails";
+}
+
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+</style>
+
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+    <div class="col-md-12">
+        <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading " style="height:20px;">
+                @*<h4 class="box-title pull-left hidden-xs">Stock Details </h4>*@
+                <div align="right">
+                    @*<a href="#">*@ @*@Html.ActionLink(" ", "Index", "ItemSale", null, new { @class="addlink"})*@@*</a>*@
+                     @*<a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30"  /></a>*@
+                    
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="panel-group">
+
+                </div>
+                @*<div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                        @using (Html.BeginForm("SearchItemStock", "Stock", FormMethod.Get))
+                        {
+                            <b>Search by:</b>@Html.TextBox("search");<input type="submit" value="Search" />
+                        }
+                    </div>
+                </div>*@
+                <div class="panel-group">
+                    <div align="right" style="padding-right:30px;">@*<a href="@Url.Action("Report", new { id="PDF"})" class="btn btn-success">Export to PDF</a>*@</div>
+                    <div style="align-items:center">
+                        @*<table style="vertical-align:middle;">
+                            <tr>
+                                <td rowspan="7"><img src="~/Content/dist/img/Logo-copy.png" style="width:150px;height:150px;padding-right:30px;" /></td>
+                                <td style="font-size:larger">EMEX MEDICAL(PVT)LTD</td>
+                                <td style="text-align:right;padding-left:150px;"><div style="font-size:large">Stock Report </div></td>
+                            </tr>
+                            <tr>
+                                <td>497/B, Kuda Bollata, Ganemulla</td>
+                                <td style="text-align:right;padding-left:150px;">Date: @DateTime.Now</td>
+                            </tr>
+                            <tr>
+                                <td>TEL: +94-115245011, Hot Line: +94 -774669098</td>
+                            </tr>
+                            <td></td>
+                            <tr>
+                                <td>Fax: +94-115245011,</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>E-Mail: nadeera@emexmedical.com info@emexmedical.com</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>WWW.emexmedical.com</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3">  </td>
+                            </tr>
+
+                        </table>*@
+                    </div>
+                    <hr class="divider" />
+                    <table class="table table-hover">
+                        <tr>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Item Number")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Item Group")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Item Category")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Item Name")
+                            </th>
+                            <th style="background:#1c4966; color: #fcfafa;">
+                                @Html.DisplayName("Stock Balance")
+                            </th>
+                            @* <th>
+                                    @Html.DisplayNameFor(model => model.count)
+                                </th>*@
+                            @* <th style="background:#6cc1fc"></th>*@
+                        </tr>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.itemno)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.itemgroup)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.itemcategory)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.itemname)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.onhand)
+                                </td>
+                                @*<td>
+                                        @Html.DisplayFor(modelItem => item.count)
+                                    </td>*@
+                                @* <td>
+
+                                    </td>*@
+                            </tr>
+                        }
+
+                    </table>
+                    <br />
+                    <div id="paging" style="text-align:center">
+                        Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)
+                        of @Model.PageCount
+                        @Html.PagedListPager(Model, page => Url.Action("StockDetails", new { page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

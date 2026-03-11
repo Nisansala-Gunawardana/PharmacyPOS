@@ -1,0 +1,157 @@
+﻿@*@model IEnumerable<Bar.invt_Item> *@
+@*@model PagedList.IPagedList<Bar.invt_Item>*@
+@model PagedList.IPagedList<PharmacyPOS.invt_Item>
+@using PagedList.Mvc;
+@*@model List<PharmacyPOS.invt_Item>
+@using PagedList.Mvc;*@
+@{
+    ViewBag.Title = "Index";
+    var grid = new WebGrid(canPage: false, rowsPerPage: 10);
+    grid.Bind(source: Model, rowCount: ViewBag.TotalRows, autoSortAndPage: false);
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<style>
+    .addlink {
+        height: 30px;
+        width: 30px;
+        background: url('../Content/dist/img/61122_154000_add.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        padding-right: 40px;
+    }
+
+    .sortlink {
+        height: 16px;
+        width: 16px;
+        background: url('../Content/dist/img/bs-default3.png') no-repeat;
+        display: inline-block;
+        vertical-align: top;
+        text-align: right;
+        padding-left: 20px;
+    }
+
+    .mainpanel {
+        margin-left: 230px;
+        min-height: 636px;
+        padding: 20px;
+        padding-top: 20px;
+        padding-right: 20px;
+        padding-bottom: 20px;
+        padding-left: 20px;
+    }
+
+    .info th {
+        background: #1c4966 !important;
+        /* #A2B9D1*/
+    }
+
+        .info th a {
+            color: #fcfafa;
+            font-weight: normal;
+        }
+
+
+    #pager a {
+        background: #1c4966;
+        color: #fcfafa;
+        text-decoration: none;
+    }
+
+        #pager a:hover {
+            background: green;
+            color: #fcfafa;
+            text-decoration: underline;
+        }
+
+    .table-pager > td {
+        padding-top: 10px;
+    }
+
+        .table-pager > td > a {
+            background-color: #f5f5f5;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            padding: 3px 7px;
+        }
+
+            .table-pager > td > a:hover {
+                background-color: #f0f0f0;
+            }
+</style>
+
+<div class="row col-md-12" style="padding-left:0px;padding-top:10px;">
+    <div class="col-md-12">
+        <div class="panel panel-default" style="padding-top:0px;">
+            <div class="panel-heading ">
+                <h4 class="box-title pull-left hidden-xs">Manage Product </h4>
+                <div align="right">
+                    @*<a href="#">*@ @Html.ActionLink(" ", "Create", "Item", null, new { @class = "addlink" })@*</a>*@
+                    <a href="#" id="search" data-toggle="collapse" data-target="#searchdiv" style="vertical-align:top;display:inline-block;"><img src="~/Content/dist/img/Zerode-Plump-Search.ico" width="30" height="30" /></a>
+
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="panel-group">
+                    Manage all Producat  details in your organization.
+                </div>
+                <div class="panel-group">
+                    <div id="searchdiv" class="collapse out">
+                        @*  @using (Html.BeginForm("Search", "Branch", FormMethod.Get))
+                            {
+                                <b>Search by:</b>@Html.TextBox("search");<input type="submit" value="Search" />
+                            }*@
+                        @using (Html.BeginForm("Index", "Item", FormMethod.Get, new { @class = "navbar-form navbar-left" }))
+                        {
+                            <div class="form-group">
+                                <input type="text" name="search" value="@ViewBag.search" class="form-control" placeholder="search" />
+                            </div>
+                            <button type="submit" value="Search" class="btn btn-success">Search</button>
+                        }
+                    </div>
+                </div>
+                <div class="panel-group">
+                    @grid.GetHtml(
+                    htmlAttributes: new { id = "productgrid" },
+                  tableStyle: "table table-responsive table-bordered",
+                  headerStyle: "info",
+                   rowStyle: "gridrow",
+                   footerStyle: "table-pager",
+                  columns: grid.Columns(
+                      grid.Column(columnName:"item_no", header: "Code"),
+                      grid.Column(columnName:"tbItemCategory.category", header: "Category"),
+                  //    grid.Column(columnName: "tbBrand.brand", header: "Brand"),
+                    //  grid.Column(columnName: "sale_date", header: "Sale Date",format: item => ((item.sale_date == null) ? "" : item.sale_date.ToString("MM/dd/yyyy"))),
+                      grid.Column(columnName:"item_name", header: "Item Name"),
+                      grid.Column(columnName:"rol", header: "Re-Order Leval"),
+                     // grid.Column(columnName:"", header: "",format: @item =>Html.ActionLink("Edit", "Edit", new { id = item.cust_id,@class = "form-control" }) | Html.ActionLink("Details", "Details", new { id = item.cust_id,@class = "form-control" }))
+                   grid.Column(columnName:"", header: "", format: (item) => new HtmlString( Html.ActionLink(" ", "Edit", new { id = item.item_no },new {@class= "glyphicon glyphicon-edit",title="Edit" } ).ToString() +" | " + Html.ActionLink(" ", "Details", new { id = item.item_no},new {@class= "glyphicon glyphicon-list-alt",title="View" } ) .ToString() +" | " + Html.ActionLink(" ", "Delete", new { id = item.item_no},new {@class= "glyphicon glyphicon-trash",title="Delete" } ) .ToString()))
+       //)
+                     )
+              )
+                    <div class="row">
+                        <div class="col-sm-6" id="pager">
+                            Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)
+                            of @Model.PageCount
+                            @Html.PagedListPager(Model, page => Url.Action("Index", new { page }))
+                            @*@grid.Pager(mode: WebGridPagerModes.All)*@
+                        </div>
+                    </div>
+
+                    @*@Html.Hidden("dir", grid.SortDirection)
+                    @Html.Hidden("col", grid.SortColumn)*@
+
+                  
+                     <br />
+                        @*<div id="paging" style="text-align:center">
+                           Page @(Model.PageCount< Model.PageNumber ?0:Model.PageNumber)
+                             of @Model.PageCount
+                            @Html.PagedListPager(Model,page => Url.Action("Index",new{page}))
+                        </div>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
